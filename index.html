@@ -869,15 +869,78 @@
     }
 
     @media (max-width: 640px) {
-      .title-band { padding: var(--space-xs) var(--space-sm); }
+      html, body {
+        height: auto;
+        min-height: 100%;
+        overflow-x: clip;
+        overflow-y: visible;
+      }
+      .app-shell {
+        height: auto;
+        min-height: 100vh;
+        min-height: 100dvh;
+        overflow: visible;
+      }
+      .title-band {
+        padding: var(--space-xs) var(--space-sm);
+        align-items: flex-start;
+      }
       .header-stats { display: none; }
-      .tab-nav { padding: 0 var(--space-sm); }
+      .tab-nav {
+        padding: 0 var(--space-sm);
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+      .tab-btn { flex-shrink: 0; white-space: nowrap; }
       .tab-btn { padding: 0.45rem 0.5rem; font-size: 0.6875rem; min-height: 40px; }
-      .workspace { padding: var(--space-sm); }
+      .workspace {
+        flex: none;
+        min-height: auto;
+        padding: var(--space-sm);
+        overflow: visible;
+      }
+      .tab-panel,
+      .tab-panel.active {
+        flex: none;
+        height: auto;
+        min-height: 0;
+        overflow: visible;
+      }
       .unit-layout { grid-template-columns: 1fr; }
-      .detail-grid { grid-template-columns: 1fr; }
+      .unit-rail,
+      .detail-stage {
+        min-height: auto;
+        overflow: visible;
+      }
+      .topic-nav-box,
+      .topic-list {
+        flex: none;
+        min-height: auto;
+        overflow: visible;
+      }
+      .detail-grid {
+        flex: none;
+        min-height: auto;
+        grid-template-columns: 1fr;
+      }
       .jurists-split { grid-template-columns: 1fr; }
+      .jurists-layout,
+      .schools-layout { grid-template-rows: auto auto; }
+      .jurists-split { overflow: visible; }
+      .table-card { min-height: 0; }
+      .table-wrap {
+        flex: none;
+        min-height: auto;
+        overflow-x: auto;
+        overflow-y: visible;
+        -webkit-overflow-scrolling: touch;
+      }
+      .charter-table { min-width: 720px; }
+      .inspector-card { min-height: auto; overflow: visible; }
       .duel-grid { grid-template-columns: 1fr; }
+      .duel-grid,
+      .duel-card { overflow: visible; }
       .filter-pills { display: none; }
       .mobile-pane-toggle { display: flex; }
       .mobile-hidden { display: none !important; }
