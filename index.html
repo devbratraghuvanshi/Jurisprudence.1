@@ -1,0 +1,2883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="charter">
+  <title>Jurisprudence I — Schools, Jurists &amp; Comparative Benchbook</title>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Charter Style Tokens */
+      --background: #f7f4ec;
+      --surface-container-low: #fffdf8;
+      --surface-container: #ece5d4;
+      --surface-container-high: #e3dac4;
+
+      --on-surface: #1c1f26;
+      --on-surface-variant: #4f5360;
+
+      --outline: #b08d57;
+      --outline-variant: #d9cfb8;
+
+      --primary: #14213d;
+      --on-primary: #f7f4ec;
+      --primary-container: #e3e6ee;
+      --on-primary-container: #14213d;
+      --secondary: #2d5a4a;
+      --tertiary: #8a6a35;
+      --error: #9b2c2c;
+      --on-error: #f7f4ec;
+
+      /* Accent helper for navy title band */
+      --brass-on-navy: color-mix(in srgb, var(--outline) 75%, var(--on-primary));
+      --lede-on-navy: color-mix(in srgb, var(--on-primary) 78%, var(--primary));
+      --secondary-wash: color-mix(in srgb, var(--secondary) 10%, var(--surface-container-low));
+      --error-wash: color-mix(in srgb, var(--error) 8%, var(--surface-container-low));
+
+      /* Data series */
+      --data-1: #14213d;
+      --data-2: #8a6a35;
+      --data-3: #2d5a4a;
+      --data-4: #5b7aa0;
+      --data-context: #c2bba9;
+
+      /* Fonts */
+      --font-headline: 'Libre Caslon Text', serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'Inter', sans-serif;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Effects */
+      --brass-rule: 2px solid var(--outline);
+      --brass-rule-thick: 3px solid var(--outline);
+      --hairline: 1px solid var(--outline-variant);
+      --leaf-underline: 0 1px 0 var(--outline-variant);
+
+      /* 3. Shared Foundation Tokens */
+      --positive: #2d5a4a;
+      --warning: #8a6a35;
+      --focus: #14213d;
+
+      /* Dashboard / Explorer Type Scale */
+      --display-size: clamp(1.35rem, 1.15rem + 0.7vw, 1.75rem);
+      --headline-size: clamp(1.1875rem, 1.05rem + 0.45vw, 1.4375rem);
+      --subhead-size: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
+      --body-size: 0.9375rem;
+      --table-size: 0.84375rem;
+      --label-size: 0.75rem;
+
+      /* Spacing Scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 0.875rem;
+      --space-lg: 1.25rem;
+      --space-xl: 2rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      height: 100vh;
+      height: 100dvh;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      overflow-x: clip;
+      overflow-y: hidden;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header { position: static !important; }
+
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      height: 100dvh;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    /* Compact Navy Title Band */
+    .title-band {
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-sm) var(--space-lg);
+      border-bottom: var(--brass-rule-thick);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .title-group {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-md);
+      min-width: 0;
+      flex-wrap: wrap;
+    }
+
+    .title-band h1 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--display-size);
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+      color: var(--on-primary);
+    }
+
+    .title-band .lede {
+      margin: 0;
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--brass-on-navy);
+      white-space: nowrap;
+    }
+
+    .header-stats {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-shrink: 0;
+    }
+
+    .stat-stamp {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--lede-on-navy);
+      border: 1px solid var(--brass-on-navy);
+      padding: 0.2rem var(--space-sm);
+      border-radius: var(--rounded);
+      font-variant-numeric: tabular-nums lining-nums;
+      white-space: nowrap;
+    }
+
+    /* Primary Tab Navigation */
+    .tab-nav {
+      background: var(--surface-container-low);
+      border-bottom: var(--hairline);
+      padding: 0 var(--space-lg);
+      display: flex;
+      align-items: stretch;
+      gap: var(--space-xs);
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+
+    .tab-btn {
+      appearance: none;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.055em;
+      padding: 0.625rem 0.7rem;
+      min-height: 44px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+      border-radius: 0;
+    }
+
+    .tab-btn:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .tab-btn.active {
+      color: var(--primary);
+      background: var(--primary-container);
+      border-bottom: 2px solid var(--outline);
+    }
+
+    .tab-btn:focus-visible,
+    .topic-btn:focus-visible,
+    .filter-btn:focus-visible,
+    .page-btn:focus-visible,
+    .school-select:focus-visible,
+    .search-input:focus-visible,
+    .duel-btn:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .tab-num {
+      color: var(--tertiary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Main Workspace (Zero Scroll) */
+    .workspace {
+      flex: 1 1 0;
+      min-height: 0;
+      overflow: hidden;
+      padding: var(--space-sm) var(--space-lg);
+      max-width: 1440px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .workspace * { min-width: 0; }
+
+    .tab-panel {
+      display: none;
+      flex: 1 1 0;
+      min-height: 0;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .tab-panel.active {
+      display: grid;
+      animation: panelFade var(--dur-short) var(--ease-out);
+    }
+
+    @keyframes panelFade {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Unit Master-Detail Layout */
+    .unit-layout {
+      grid-template-columns: minmax(255px, 315px) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+
+    .unit-rail {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .figure-card {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--tertiary);
+      margin: 0 0 0.25rem 0;
+      display: block;
+    }
+
+    .unit-title {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      line-height: 1.15;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+
+    .unit-thesis {
+      margin: 0 0 var(--space-sm) 0;
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+    }
+
+    .unit-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      padding-top: var(--space-xs);
+      border-top: var(--hairline);
+    }
+
+    .stamp-tag {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--outline);
+      color: var(--tertiary);
+      background: transparent;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 0.125rem 0.45rem;
+      border-radius: var(--rounded);
+    }
+
+    .stamp-tag--green {
+      border-color: var(--secondary);
+      color: var(--secondary);
+      background: var(--secondary-wash);
+    }
+
+    .topic-nav-box {
+      background: var(--surface-container-low);
+      border-top: var(--hairline);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded);
+      display: flex;
+      flex-direction: column;
+      flex: 1 1 0;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .topic-nav-header {
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--on-surface-variant);
+      border-bottom: var(--hairline);
+    }
+
+    .topic-list {
+      display: flex;
+      flex-direction: column;
+      flex: 1 1 0;
+      min-height: 0;
+      justify-content: flex-start;
+    }
+
+    .topic-btn {
+      appearance: none;
+      background: transparent;
+      border: none;
+      border-bottom: var(--hairline);
+      border-left: 3px solid transparent;
+      text-align: left;
+      padding: 0.55rem var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      font-weight: 500;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .topic-btn:last-child { border-bottom: none; }
+
+    .topic-btn:hover {
+      background: var(--surface-container);
+    }
+
+    .topic-btn.active {
+      background: var(--primary-container);
+      border-left-color: var(--outline);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .topic-idx {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      font-variant-numeric: tabular-nums;
+      margin-right: var(--space-xs);
+    }
+
+    /* Right Detail Stage */
+    .detail-stage {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .section-head {
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-shrink: 0;
+    }
+
+    .section-head h2 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      line-height: 1.15;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .section-sub {
+      margin: 0.2rem 0 0 0;
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+      max-width: 72ch;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      flex: 1 1 0;
+      min-height: 0;
+      align-content: start;
+    }
+
+    .detail-grid--three {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .detail-block {
+      background: var(--background);
+      border-top: var(--brass-rule);
+      border-bottom: var(--hairline);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .detail-block--wide {
+      grid-column: 1 / -1;
+    }
+
+    .detail-block--positive {
+      border-top-color: var(--secondary);
+      background: var(--secondary-wash);
+    }
+
+    .detail-block--critique {
+      border-top-color: var(--error);
+      background: var(--error-wash);
+    }
+
+    .detail-block h3 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+    }
+
+    .detail-list {
+      margin: 0;
+      padding-left: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      font-size: var(--body-size);
+      color: var(--on-surface);
+    }
+
+    .detail-list li { line-height: 1.38; }
+
+    .detail-prose {
+      margin: 0;
+      font-size: var(--body-size);
+      line-height: 1.48;
+      color: var(--on-surface);
+    }
+
+    .quote-band {
+      background: var(--surface-container);
+      border-left: 3px solid var(--outline);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    /* All Jurists Tab (Tab 08) */
+    .jurists-layout {
+      grid-template-rows: auto minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+
+    .controls-bar {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      padding: var(--space-xs) var(--space-md);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    .search-input, .school-select {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      padding: 0.45rem var(--space-sm);
+      min-height: 44px;
+    }
+
+    .school-select {
+      padding-right: 1.75rem;
+    }
+
+    .search-input:focus, .school-select:focus {
+      border-color: var(--primary);
+    }
+
+    .filter-pills {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn, .duel-btn, .page-btn {
+      appearance: none;
+      background: transparent;
+      border: 1px solid var(--outline-variant);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--label-size);
+      font-weight: 500;
+      padding: 0.4rem 0.65rem;
+      min-height: 44px;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .filter-btn:hover, .duel-btn:hover, .page-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    .filter-btn.active, .duel-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .page-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .jurists-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(280px, 1fr);
+      gap: var(--space-md);
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .table-card {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .table-head-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--space-xs) var(--space-md);
+      border-bottom: var(--hairline);
+      background: var(--surface-container);
+      flex-shrink: 0;
+    }
+
+    .table-wrap {
+      flex: 1 1 0;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    table.charter-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    .charter-table thead th {
+      background: var(--surface-container-high);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-align: left;
+      padding: 0.42rem var(--space-sm);
+      border-bottom: var(--brass-rule);
+    }
+
+    .charter-table tbody tr {
+      border-bottom: var(--hairline);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .charter-table tbody tr:hover {
+      background: var(--surface-container);
+    }
+
+    .charter-table tbody tr.selected {
+      background: var(--primary-container);
+    }
+
+    .charter-table td {
+      padding: 0.4rem var(--space-sm);
+      font-size: var(--table-size);
+      vertical-align: top;
+      color: var(--on-surface);
+      line-height: 1.34;
+    }
+
+    .td-num {
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--on-surface-variant);
+      white-space: nowrap;
+    }
+
+    .jurist-name-cell {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .table-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--space-xs) var(--space-md);
+      border-top: var(--brass-rule);
+      background: var(--surface-container-low);
+      flex-shrink: 0;
+    }
+
+    .pager-info {
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pager-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .inspector-card {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    /* Schools Comparison Tab (Tab 09) */
+    .schools-layout {
+      grid-template-rows: auto minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+
+    .duel-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(280px, 0.9fr);
+      gap: var(--space-md);
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .duel-card {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .duel-row {
+      border-top: var(--hairline);
+      padding-top: 0.4rem;
+    }
+
+    .duel-row h4 {
+      margin: 0 0 0.15rem 0;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--tertiary);
+    }
+
+    .duel-row p {
+      margin: 0;
+      font-size: var(--body-size);
+      line-height: 1.42;
+      color: var(--on-surface);
+    }
+
+    .chart-box {
+      width: 100%;
+      flex: 1 1 0;
+      min-height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .legend-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      border-top: var(--hairline);
+      padding-top: var(--space-xs);
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .legend-swatch {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      margin-right: 0.4rem;
+      border-radius: var(--rounded);
+    }
+
+    .swatch-a { background: var(--data-1); }
+    .swatch-b { background: var(--data-2); }
+
+    .mobile-pane-toggle {
+      display: none;
+      gap: var(--space-xs);
+      flex-shrink: 0;
+    }
+
+    /* Responsive container & mobile breakpoint */
+    @media (max-width: 1024px) {
+      .unit-layout {
+        grid-template-columns: minmax(220px, 260px) minmax(0, 1fr);
+        gap: var(--space-md);
+      }
+      .jurists-split {
+        grid-template-columns: minmax(0, 1.2fr) minmax(240px, 1fr);
+      }
+      .duel-grid {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      }
+      .duel-chart-card {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .title-band { padding: var(--space-xs) var(--space-sm); }
+      .header-stats { display: none; }
+      .tab-nav { padding: 0 var(--space-sm); }
+      .tab-btn { padding: 0.45rem 0.5rem; font-size: 0.6875rem; min-height: 40px; }
+      .workspace { padding: var(--space-sm); }
+      .unit-layout { grid-template-columns: 1fr; }
+      .detail-grid { grid-template-columns: 1fr; }
+      .jurists-split { grid-template-columns: 1fr; }
+      .duel-grid { grid-template-columns: 1fr; }
+      .filter-pills { display: none; }
+      .mobile-pane-toggle { display: flex; }
+      .mobile-hidden { display: none !important; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Charter Navy Header Strip -->
+    <header class="title-band">
+      <div class="title-group">
+        <h1>Jurisprudence I — Schools, Jurists &amp; Comparative Benchbook</h1>
+        <p class="lede">BL-5005 / K-1001 · Analytical Study Dossier</p>
+      </div>
+      <div class="header-stats">
+        <span class="stat-stamp">7 Syllabus Units</span>
+        <span class="stat-stamp">31 Jurists</span>
+        <span class="stat-stamp">6 Schools Compared</span>
+      </div>
+    </header>
+
+    <!-- Primary Tab Navigation -->
+    <nav class="tab-nav" aria-label="Jurisprudence units and comparison views">
+      <button type="button" class="tab-btn active" data-tab="unit-1" onclick="switchTab('unit-1')">
+        <span class="tab-num">01</span> Intro
+      </button>
+      <button type="button" class="tab-btn" data-tab="unit-2" onclick="switchTab('unit-2')">
+        <span class="tab-num">02</span> Natural Law
+      </button>
+      <button type="button" class="tab-btn" data-tab="unit-3" onclick="switchTab('unit-3')">
+        <span class="tab-num">03</span> Analytical
+      </button>
+      <button type="button" class="tab-btn" data-tab="unit-4" onclick="switchTab('unit-4')">
+        <span class="tab-num">04</span> Historical
+      </button>
+      <button type="button" class="tab-btn" data-tab="unit-5" onclick="switchTab('unit-5')">
+        <span class="tab-num">05</span> Sociological
+      </button>
+      <button type="button" class="tab-btn" data-tab="unit-6" onclick="switchTab('unit-6')">
+        <span class="tab-num">06</span> Realist
+      </button>
+      <button type="button" class="tab-btn" data-tab="unit-7" onclick="switchTab('unit-7')">
+        <span class="tab-num">07</span> Economic &amp; Marxist
+      </button>
+      <button type="button" class="tab-btn" data-tab="all-jurists" onclick="switchTab('all-jurists')">
+        <span class="tab-num">08</span> All Jurists &amp; Views
+      </button>
+      <button type="button" class="tab-btn" data-tab="schools-compare" onclick="switchTab('schools-compare')">
+        <span class="tab-num">09</span> Schools Comparison
+      </button>
+    </nav>
+
+    <!-- Main Zero-Scroll Workspace -->
+    <main class="workspace">
+      <!-- Units 1-7 Panels (Populated dynamically with crisp master-detail views) -->
+      <section id="panel-unit-1" class="tab-panel unit-layout active" aria-label="Unit 1 Introduction"></section>
+      <section id="panel-unit-2" class="tab-panel unit-layout" aria-label="Unit 2 Natural Law School"></section>
+      <section id="panel-unit-3" class="tab-panel unit-layout" aria-label="Unit 3 Analytical School"></section>
+      <section id="panel-unit-4" class="tab-panel unit-layout" aria-label="Unit 4 Historical School"></section>
+      <section id="panel-unit-5" class="tab-panel unit-layout" aria-label="Unit 5 Sociological School"></section>
+      <section id="panel-unit-6" class="tab-panel unit-layout" aria-label="Unit 6 American Modern Realist"></section>
+      <section id="panel-unit-7" class="tab-panel unit-layout" aria-label="Unit 7 Economic and Marxist Approach"></section>
+
+      <!-- Tab 8: All Jurists & Their Views Comparison Table -->
+      <section id="panel-all-jurists" class="tab-panel jurists-layout" aria-label="All Jurists and Comparison Table">
+        <div class="controls-bar">
+          <div class="control-group">
+            <label class="control-label" for="jurist-search">Search Jurist, Work, or Concept</label>
+            <input type="text" id="jurist-search" class="search-input" placeholder="e.g. Grundnorm, Volksgeist, Bad Man…" oninput="filterJurists()">
+          </div>
+          <div class="control-group">
+            <span class="control-label">Filter by School / Unit</span>
+            <div class="filter-pills" id="jurist-school-filters">
+              <button type="button" class="filter-btn active" data-school="All" onclick="setJuristSchoolFilter('All')">All (31)</button>
+              <button type="button" class="filter-btn" data-school="Intro" onclick="setJuristSchoolFilter('Intro')">Intro</button>
+              <button type="button" class="filter-btn" data-school="Natural Law" onclick="setJuristSchoolFilter('Natural Law')">Natural Law</button>
+              <button type="button" class="filter-btn" data-school="Analytical" onclick="setJuristSchoolFilter('Analytical')">Analytical</button>
+              <button type="button" class="filter-btn" data-school="Historical" onclick="setJuristSchoolFilter('Historical')">Historical</button>
+              <button type="button" class="filter-btn" data-school="Sociological" onclick="setJuristSchoolFilter('Sociological')">Sociological</button>
+              <button type="button" class="filter-btn" data-school="Realist" onclick="setJuristSchoolFilter('Realist')">Realist</button>
+              <button type="button" class="filter-btn" data-school="Economic / Marxist" onclick="setJuristSchoolFilter('Economic / Marxist')">Economic</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="jurists-split">
+          <div class="table-card" id="jurist-table-card">
+            <div class="table-head-bar">
+              <span class="kicker" style="margin:0;">Comparative Index of Jurists</span>
+              <div style="display:flex; align-items:center; gap:var(--space-xs);">
+                <button type="button" class="filter-btn mobile-pane-toggle" onclick="setMobileJuristPane('inspector')">Inspect Selected</button>
+                <span id="jurist-count-badge" class="stamp-tag">31 Jurists</span>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="charter-table">
+                <thead>
+                  <tr>
+                    <th style="width: 22%;">Jurist</th>
+                    <th style="width: 17%;">School</th>
+                    <th style="width: 39%;">View of Jurisprudence &amp; Law</th>
+                    <th style="width: 22%;">Core Concept / Work</th>
+                  </tr>
+                </thead>
+                <tbody id="jurists-table-body"></tbody>
+              </table>
+            </div>
+            <div class="table-footer">
+              <span id="jurist-pager-info" class="pager-info">Showing 1–6 of 31</span>
+              <div class="pager-actions">
+                <button type="button" id="jurist-prev-btn" class="page-btn" onclick="changeJuristPage(-1)">Prev</button>
+                <button type="button" id="jurist-next-btn" class="page-btn" onclick="changeJuristPage(1)">Next</button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="inspector-card" id="jurist-inspector" aria-live="polite"></aside>
+        </div>
+      </section>
+
+      <!-- Tab 9: Comparison Between Schools (Views, Strengths & Weaknesses) -->
+      <section id="panel-schools-compare" class="tab-panel schools-layout" aria-label="Schools Comparison Matrix">
+        <div class="controls-bar">
+          <div>
+            <span class="kicker" style="margin:0;">Comparative Jurisprudence</span>
+            <h2 class="unit-title" style="margin:0; font-size: var(--headline-size);">Schools of Law: Views, Strengths &amp; Weaknesses</h2>
+          </div>
+          <div style="display:flex; align-items:center; gap:var(--space-sm); flex-wrap:wrap;">
+            <button type="button" id="mode-matrix-btn" class="duel-btn active" onclick="setSchoolsViewMode('matrix')">Full 6-School Matrix</button>
+            <button type="button" id="mode-duel-btn" class="duel-btn" onclick="setSchoolsViewMode('duel')">Side-by-Side Duel &amp; Profile</button>
+          </div>
+        </div>
+
+        <!-- View 1: Full 6-School Matrix -->
+        <div id="schools-matrix-view" class="table-card">
+          <div class="table-wrap">
+            <table class="charter-table">
+              <thead>
+                <tr>
+                  <th style="width: 15%;">School &amp; Key Exponents</th>
+                  <th style="width: 24%;">Core View of Law &amp; Jurisprudence</th>
+                  <th style="width: 19%;">Primary Source &amp; State Role</th>
+                  <th style="width: 21%;">Key Strengths</th>
+                  <th style="width: 21%;">Weaknesses &amp; Criticisms</th>
+                </tr>
+              </thead>
+              <tbody id="schools-matrix-body"></tbody>
+            </table>
+          </div>
+          <div class="table-footer">
+            <span class="pager-info">Click any school row to open a side-by-side comparison in Duel mode.</span>
+            <span class="stamp-tag">Source: Kamkus Jurisprudence-I (Units II–VII)</span>
+          </div>
+        </div>
+
+        <!-- View 2: Side-by-Side Duel & Emphasis Radar/Bar Profile -->
+        <div id="schools-duel-view" class="duel-grid" style="display:none;">
+          <div class="duel-card">
+            <div class="control-group">
+              <label class="control-label" for="school-select-a">School A (Primary Focus)</label>
+              <select id="school-select-a" class="school-select" onchange="renderSchoolDuel()"></select>
+            </div>
+            <div id="duel-panel-a" style="display:flex; flex-direction:column; gap:var(--space-xs);"></div>
+          </div>
+
+          <div class="duel-card">
+            <div class="control-group">
+              <label class="control-label" for="school-select-b">School B (Counterpoint)</label>
+              <select id="school-select-b" class="school-select" onchange="renderSchoolDuel()"></select>
+            </div>
+            <div id="duel-panel-b" style="display:flex; flex-direction:column; gap:var(--space-xs);"></div>
+          </div>
+
+          <div class="duel-card duel-chart-card">
+            <div>
+              <span class="kicker">Doctrinal Emphasis Profile</span>
+              <h3 style="margin:0; font-family:var(--font-headline); font-weight:400; font-size:var(--subhead-size);">Relative Priority Across Legal Dimensions</h3>
+            </div>
+            <div class="chart-box" id="duel-svg-chart"></div>
+            <div class="legend-list" id="duel-legend"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // =========================================================================
+    // DATA: Grounded strictly in Kamkus College of Law Jurisprudence-I Study Material
+    // =========================================================================
+
+    const UNITS_DATA = {
+      'unit-1': {
+        unitNum: `Unit I`,
+        title: `Introduction to Jurisprudence`,
+        thesis: `Derived from Latin "Jurisprudentia" (Juris = Law + Prudentia = Knowledge), jurisprudence investigates the first principles, concepts, and social machinery of law rather than individual statutes.`,
+        tags: [`Salmond & Austin`, `8 Kinds of Law`, `Sources of Law`],
+        topics: [
+          {
+            id: `u1-meaning`,
+            name: `Meaning & Key Definitions`,
+            kicker: `Foundations · Etymology & Jurists`,
+            subtitle: `How major jurists define the boundaries and purpose of jurisprudence.`,
+            blocks: [
+              {
+                title: `Core Definitions`,
+                type: `default`,
+                items: [
+                  `<strong>Etymology:</strong> Latin <em>Juris</em> (law) + <em>Prudentia</em> (knowledge) = knowledge or science of law.`,
+                  `<strong>B.E. King:</strong> Not concerned with mere exposition of rules, but with disquisitions about law.`,
+                  `<strong>Sir John Salmond:</strong> "Science of first principles of civil law" (Generic vs. Specific: Analytical, Historical, Ethical).`,
+                  `<strong>John Austin:</strong> "Philosophy of positive law" laid down by a political superior (General vs. Particular).`,
+                  `<strong>Holland:</strong> "Formal science of positive law" — underlying principles rather than concrete details.`
+                ]
+              },
+              {
+                title: `Broader & Classical Views`,
+                type: `default`,
+                items: [
+                  `<strong>Jeremy Bentham:</strong> Distinguished <em>Expository</em> (law as it is: authoritative &amp; unauthoritative) vs. <em>Censorial</em> (law as it ought to be).`,
+                  `<strong>Julius Stone:</strong> "Lawyer's extraversion" — examining legal precepts via insights from other disciplines.`,
+                  `<strong>G.W. Paton:</strong> Science explaining the relationship between law, its concepts, and the life of society.`,
+                  `<strong>C.K. Allen:</strong> "Scientific synthesis of essential principles of law."`,
+                  `<strong>Ulpian &amp; Cicero:</strong> Knowledge of things human &amp; divine, science of just &amp; unjust (Ulpian); philosophical knowledge of law (Cicero).`
+                ]
+              }
+            ],
+            quote: `"Jurisprudence is the harp that produces the melody of law, and judges and lawyers are the musicians who play on its strings."`
+          },
+          {
+            id: `u1-sciences`,
+            name: `Nature, Scope & Social Sciences`,
+            kicker: `Interdisciplinary Scope`,
+            subtitle: `Radcliffe observed that jurisprudence is part of history, economics, sociology, ethics, and philosophy of life.`,
+            blocks: [
+              {
+                title: `Sociology, Psychology & Ethics`,
+                type: `default`,
+                items: [
+                  `<strong>Sociology:</strong> Studies influence of law on society and social welfare (Sociological Jurisprudence differs from Sociology of Law).`,
+                  `<strong>Psychology:</strong> Essential to Criminological Jurisprudence — probing motive, criminal personality, and causes of crime.`,
+                  `<strong>Ethics:</strong> Science of ideal human conduct; links Ideal Moral Code (Natural Law) and Positive Moral Code. Austin rejected this link.`
+                ]
+              },
+              {
+                title: `Economics, History & Politics`,
+                type: `default`,
+                items: [
+                  `<strong>Economics:</strong> Both aim at human welfare; banking and company laws regulate wealth production and distribution (pioneered by Karl Marx).`,
+                  `<strong>History:</strong> Appreciating current law requires tracing legislative evolution (Historical Jurisprudence).`,
+                  `<strong>Politics:</strong> State as a political organization makes authoritative laws governing what citizens may or may not do.`
+                ]
+              }
+            ],
+            quote: `Analytical jurisprudence studies abstract science; Sociological studies social function; Teleological seeks the supreme ends law should follow.`
+          },
+          {
+            id: `u1-kinds`,
+            name: `Salmond's 8 Kinds of Law`,
+            kicker: `Classification of Law`,
+            subtitle: `Law denotes different species of rules regulating human conduct and physical regularities.`,
+            blocks: [
+              {
+                title: `State & International Rules`,
+                type: `default`,
+                items: [
+                  `<strong>Imperative Law:</strong> Rules prescribing a general course of action imposed by authority and enforced by physical force (Austin).`,
+                  `<strong>Civil Law:</strong> Law enforced by the state within its territory (Salmond calls it civil law; Austin &amp; Holland call it positive law).`,
+                  `<strong>International Law:</strong> Coined by Bentham (1780); rules regulating relations between states (Oppenheim). Austin &amp; Holland viewed it as positive morality.`,
+                  `<strong>Natural Law:</strong> Ideal concept of justice based on moral/religious grounds; Divine Law or Law of God.`
+                ]
+              },
+              {
+                title: `Nature, Agreement & Custom`,
+                type: `default`,
+                items: [
+                  `<strong>Physical Law:</strong> Uniformities and regularities of nature (e.g., laws of gravity and magnetic force).`,
+                  `<strong>Practical Law:</strong> Rules meant for a particular field of human activity (e.g., technical laws).`,
+                  `<strong>Conventional Law:</strong> Rules arising from agreement between persons (e.g., rules of a club).`,
+                  `<strong>Customary Law:</strong> Firmly established customs enforceable through general public approval.`
+                ]
+              }
+            ],
+            quote: `Substantive law teaches rights and duties; procedural law sets the enforcement process; jurisprudence asks how and why rights and duties emerge.`
+          },
+          {
+            id: `u1-legislation`,
+            name: `Sources: Legislation & Equity`,
+            kicker: `Sources of Law · Part I`,
+            subtitle: `Salmond divides sources into Formal (will of state) and Material (Legal & Historical); Keeton classifies them as Binding vs. Persuasive.`,
+            blocks: [
+              {
+                title: `Legislation (Jus Scriptum)`,
+                type: `default`,
+                items: [
+                  `<strong>Enacted Law:</strong> Promulgation of legal rules by a constitutionally empowered authority; separates law-making from application.`,
+                  `<strong>Supreme Legislation:</strong> Proceeds from sovereign power (Acts of Parliament, Presidential/Governor Ordinances); cannot be annulled by subordinate bodies.`,
+                  `<strong>Subordinate (Delegated) Legislation:</strong> Proceeds from non-sovereign bodies (Executive rules, Judicial procedure rules, Municipal &amp; University bye-laws); subject to judicial review for <em>ultra vires</em>.`
+                ]
+              },
+              {
+                title: `Convention, Equity & Historical Sources`,
+                type: `default`,
+                items: [
+                  `<strong>Convention:</strong> Contractual relations and treaties among nations recognized as binding norms.`,
+                  `<strong>Equity:</strong> Principles reducing the rigidity of strict law to align decisions with conscience and justice.`,
+                  `<strong>Historical Material Sources:</strong> Unauthoritative sources operating indirectly (primitive moral/religious duties, non-binding foreign court decisions).`,
+                  `<strong>Criticism:</strong> C.K. Allen argued Salmond undervalued historical sources; Keeton rejected "formal source" since the state enforces law.`
+                ]
+              }
+            ],
+            quote: `Legislation distinguishes law-making from its application so citizens know the law before it is enforced.`
+          },
+          {
+            id: `u1-precedent`,
+            name: `Precedent & Stare Decisis`,
+            kicker: `Sources of Law · Part II`,
+            subtitle: `Judicial decisions establishing new principles guide future cases under Article 141 of the Indian Constitution.`,
+            blocks: [
+              {
+                title: `Hierarchy & Constitutional Basis`,
+                type: `default`,
+                items: [
+                  `<strong>Stare Decisis:</strong> "To abide by things decided" — promotes certainty, uniformity, and confidence; like cases decided alike.`,
+                  `<strong>Article 141 (India):</strong> Law declared by Supreme Court binds all courts in India (<em>Bimladevi v. Chaturvedi</em> includes argued obiter). SC is not bound by its own decisions.`,
+                  `<strong>High Courts:</strong> Decisions bind subordinate courts within jurisdiction; persuasive in other High Courts. Larger benches (Full/Division) bind smaller benches.`
+                ]
+              },
+              {
+                title: `Kinds, Ratio & Obiter`,
+                type: `default`,
+                items: [
+                  `<strong>Four Kinds:</strong> Declaratory (applies existing rule) vs. Original (creates new rule); Persuasive vs. Absolutely Authoritative vs. Conditionally Authoritative.`,
+                  `<strong>Ratio Decidendi:</strong> Underlying general principle deduced from material facts necessary for the decision — carries binding force (Prof. Goodhart).`,
+                  `<strong>Obiter Dicta:</strong> "Said by the way" — judicial utterances not strictly necessary for the issue; persuasive value only.`,
+                  `<strong>Debate:</strong> Jerome Frank said judges discover law; Blackstone said judges not only discover but also make law.`
+                ]
+              }
+            ],
+            quote: `"The abstract ratio decidendi alone has the force of law as regards the world at large."`
+          },
+          {
+            id: `u1-custom`,
+            name: `Custom & 8 Requisites`,
+            kicker: `Sources of Law · Part III`,
+            subtitle: `The oldest source of law (jus non-scriptum), central to Hindu Smritis and Historical jurisprudence.`,
+            blocks: [
+              {
+                title: `Classification of Customs`,
+                type: `default`,
+                items: [
+                  `<strong>Without Sanction:</strong> Non-obligatory norms observed through public opinion ("positive morality").`,
+                  `<strong>Legal Customs (Sanctioned):</strong> Binding law enforced by courts — divided into <em>Local</em> (Geographical or Personal) and <em>General</em> (English Common Law).`,
+                  `<strong>Conventional Customs (Usages):</strong> Binding via party agreement/contract; must be clearly established, known, and reasonable.`
+                ]
+              },
+              {
+                title: `8 Requisites of a Valid Custom`,
+                type: `positive`,
+                items: [
+                  `<strong>1. Immemorial Antiquity</strong> (1189 accession of Richard I in England; ancient in India) &amp; <strong>2. Certainty</strong> (definite, unambiguous).`,
+                  `<strong>3. Reasonableness</strong> (justice, equity, good conscience) &amp; <strong>4. Compulsory Observance</strong> (continuous without interruption).`,
+                  `<strong>5. Conformity with Law &amp; Public Morality</strong> (cannot violate statute/public policy) &amp; <strong>6. Unanimity of Opinion</strong>.`,
+                  `<strong>7. Peaceable Enjoyment</strong> (without dispute) &amp; <strong>8. Consistency</strong> with other established customs. E.g., Sec. 494 IPC &amp; Sec. 10 HAMA.`
+                ]
+              }
+            ],
+            quote: `Salmond: "Custom is to society what law is to state." Savigny: "Custom precedes legislation and is superior to it."`
+          }
+        ]
+      },
+
+      'unit-2': {
+        unitNum: `Unit II`,
+        title: `Natural Law School`,
+        thesis: `Law originates from a supreme moral or rational source beyond worldly political authority — eternal, discoverable by human reason, and inseparable from justice ("is" cannot be divorced from "ought").`,
+        tags: [`Ancient to Revival`, `Social Contract`, `Variable Content`],
+        topics: [
+          {
+            id: `u2-features`,
+            name: `Core Concept & 8 Features`,
+            kicker: `Classical Natural Law`,
+            subtitle: `Invoked historically both to defend radical change (Locke) and to preserve political status quo (Hobbes).`,
+            blocks: [
+              {
+                title: `Philosophical Essence`,
+                type: `default`,
+                items: [
+                  `<strong>Synonyms:</strong> Law of Nature, Divine Law, Law of God, Law of Reason, Universal/Common Law, and Moral Law.`,
+                  `<strong>Rejection of Is/Ought Split:</strong> Denies rigid separation between positive law ("is") and moral ideals ("ought").`,
+                  `<strong>Constitutional Legacy:</strong> Forms the foundation of <em>Rule of Law</em> in England and India and <em>Due Process</em> in the USA.`
+                ]
+              },
+              {
+                title: `Eight Defining Features`,
+                type: `default`,
+                items: [
+                  `Eternal, uncreated, unalterable, and immutable from the beginning of the world.`,
+                  `Not made by man — only discovered through human reason and conscience.`,
+                  `Neither promulgated by legislation nor enforced by any external agency.`,
+                  `No formal written code, no precise penalty for violation, and no specific reward for obedience — originates from philosophers, prophets, and saints.`
+                ]
+              }
+            ],
+            quote: `"Natural Law is of universal validity, the same in all places and binding on all peoples, and not one thing at Athens."`
+          },
+          {
+            id: `u2-ancient`,
+            name: `Ancient, Roman & Hindu Law`,
+            kicker: `Stage 1 · Ancient Period`,
+            subtitle: `From Greek cosmic reason and human insight to Roman cosmopolitan equity and Hindu Dharma.`,
+            blocks: [
+              {
+                title: `Greek Philosophers`,
+                type: `default`,
+                items: [
+                  `<strong>Heraclitus (530–470 B.C.):</strong> Identified three traits of Law of Nature — <em>destiny, order, and reason</em>.`,
+                  `<strong>Socrates (470–399 B.C.):</strong> Posited "Human Insight" to distinguish good and bad; obeyed positive law by drinking poison. Supported by Plato.`,
+                  `<strong>Aristotle (384–322 B.C.):</strong> Man is God's creature possessing reason; law discovered by reason is "natural justice" from conscience. Reform bad law rather than break it.`
+                ]
+              },
+              {
+                title: `Roman System & Ancient India`,
+                type: `default`,
+                items: [
+                  `<strong>Roman Law:</strong> Transformed rigid law into cosmopolitan living law via <em>Jus civile</em> (citizens), <em>Jus gentium</em> (citizens &amp; foreigners), merged into <em>Jus naturale</em>.`,
+                  `<strong>Conflict Rule:</strong> Roman jurists held natural law superior to positive law in case of conflict.`,
+                  `<strong>Hindu View:</strong> Law owes existence to God (<em>Shruti</em> and <em>Smritis</em>); the King executes law and is bound by it — Puranas recount dethroning kings who defied law.`
+                ]
+              }
+            ],
+            quote: `Aristotle: Ideals of Natural Law emanate from human conscience, making them far more valuable than positive law.`
+          },
+          {
+            id: `u2-medieval`,
+            name: `Medieval: St. Thomas Aquinas`,
+            kicker: `Stage 2 · Medieval Theology`,
+            subtitle: `Catholic scholasticism systematized reason and divine authority, departing from early Christian orthodoxy.`,
+            blocks: [
+              {
+                title: `Fourfold Classification of Law`,
+                type: `default`,
+                items: [
+                  `<strong>1. Law of God (Eternal Law):</strong> Supreme cosmic governance.`,
+                  `<strong>2. Natural Law:</strong> Part of eternal/divine law revealed to humans through <em>natural reason</em>.`,
+                  `<strong>3. Divine Law:</strong> Law revealed in the Holy Scriptures.`,
+                  `<strong>4. Human (Positive) Law:</strong> Man-made law — valid only to the extent it conforms to Natural Law and Eternal Law.`
+                ]
+              },
+              {
+                title: `Authority & Property`,
+                type: `default`,
+                items: [
+                  `<strong>Definition of Law:</strong> "An ordinance of reason for the common good made by him who has the care of the community and promulgated."`,
+                  `<strong>Role of the Church:</strong> Regarded the Church as supreme authority to interpret Divine Law and judge the goodness of positive law.`,
+                  `<strong>Individual Property:</strong> Justified private property ownership, reversing early Christian Fathers who viewed it as sinful.`
+                ]
+              }
+            ],
+            quote: `"Positive Law is valid only to the extent to which it is compatible with Natural Law and thus in conformity with Eternal Law."`
+          },
+          {
+            id: `u2-renaissance`,
+            name: `Renaissance & Social Contract`,
+            kicker: `Stage 3 · Rationalism & Rights`,
+            subtitle: `Secular "right reason" and social contract theories reshaped sovereignty, liberty, and international order.`,
+            blocks: [
+              {
+                title: `Grotius, Hobbes & Locke`,
+                type: `default`,
+                items: [
+                  `<strong>Hugo Grotius (1583–1645):</strong> Secularized Natural Law as "right reason" (self-supporting reason). Ruler bound by Natural Law yet subjects must obey for peace. Founder of International Law.`,
+                  `<strong>Thomas Hobbes (1558–1679):</strong> State of nature was "solitary, poor, nasty, brutish and short." Citizens surrendered freedom to an absolute sovereign for protection.`,
+                  `<strong>John Locke (1632–1704):</strong> State of nature was a golden age (property insecure). Citizens retained Natural Rights (<em>life, liberty, property</em>); favored constitutionally limited government &amp; <em>laissez faire</em>.`
+                ]
+              },
+              {
+                title: `Rousseau & Immanuel Kant`,
+                type: `default`,
+                items: [
+                  `<strong>Jean-Jacques Rousseau (1712–1778):</strong> Social contract is hypothetical, not historical. Rights surrendered to community as <strong>General Will</strong>; state/law must conform to it.`,
+                  `<strong>Immanuel Kant (1724–1804):</strong> <em>Critique of Pure Reason</em>. Contract rooted in reason; distinguished Natural vs. Acquired Rights; favored separation of powers.`,
+                  `<strong>Categorical Imperative &amp; Autonomy of Will:</strong> Act by conscience; "an action is right only if it co-exists with each and every man's free will according to the universal law" (Innate Right).`
+                ]
+              }
+            ],
+            quote: `Hobbes justified monarchic absolutism; Locke championed individual liberty and the right to overthrow tyrannical power.`
+          },
+          {
+            id: `u2-revival`,
+            name: `19th-C Decline & 20th-C Revival`,
+            kicker: `Stage 4 · Modern Era`,
+            subtitle: `Rejected by 19th-century positivism and skepticism, Natural Law revived after World War I as value-conscious jurisprudence.`,
+            blocks: [
+              {
+                title: `Decline & Causes of Revival`,
+                type: `critique`,
+                items: [
+                  `<strong>19th-C Decline:</strong> Bentham &amp; Austin divorced morality from law; historical research called social contract a myth; rise of empirical science &amp; collectivism.`,
+                  `<strong>20th-C Revival:</strong> Failure of extreme positivism to satisfy human aspirations, materialism, and World War I devastation sparked a search for moral restraint on state power.`
+                ]
+              },
+              {
+                title: `Rawls, Fuller, Hart & Finnis`,
+                type: `positive`,
+                items: [
+                  `<strong>Prof. John Rawls:</strong> Two principles of justice — equal basic liberties/opportunities, and inequalities arranged for maximum benefit to the whole community.`,
+                  `<strong>Lon L. Fuller (1902–1978):</strong> Social process of moral discovery ("celebrative articulation of shared purposes"); affirmed role of reason in legal ordering.`,
+                  `<strong>H.L.A. Hart:</strong> Postulated a <strong>"minimum content" of Natural Law</strong> necessary for human survival (society is not a "suicide club").`,
+                  `<strong>John Finnis:</strong> <em>Natural Law and Natural Rights</em> — practical reasonableness ordering community toward objective pre-moral "basic goods."`
+                ]
+              }
+            ],
+            quote: `Hart: Social arrangements exist for continued human survival, affording indisputable truth to a minimum content of Natural Law.`
+          },
+          {
+            id: `u2-stammler-kohler`,
+            name: `Stammler & Josef Kohler`,
+            kicker: `20th-Century German Revival`,
+            subtitle: `Replacing rigid immutable natural rules with socially adaptable ideals of justice and cultural evolution.`,
+            blocks: [
+              {
+                title: `Rudolf Stammler (1856–1938)`,
+                type: `default`,
+                items: [
+                  `<strong>Natural Law with a Variable Content:</strong> Distinguished constant <em>Concept (Form)</em> of law from variable <em>Content</em> shaped by changing economic/social needs.`,
+                  `<strong>Definition:</strong> "Species of will, others-regarding, self-authoritative and inviolable." Just law harmonizes conflicting societal purposes.`,
+                  `<strong>Two Principles of Just Law:</strong> (1) <em>Principle of Respect</em> and (2) <em>Principle of Community Participation</em>.`
+                ]
+              },
+              {
+                title: `Josef Kohler (1849–1919)`,
+                type: `default`,
+                items: [
+                  `<strong>Neo-Hegelian Cultural Evolution:</strong> Law is "the standard of conduct which... urges upon men towards a reasonable form of life, emanates from the whole."`,
+                  `<strong>Product of Civilization:</strong> There is no static eternal law; law evolves as society advances morally, intellectually, and culturally.`,
+                  `<strong>Synthesis:</strong> Combined universal ideals (justice, human development) with cultural relativism, liberating Natural Law from rigid <em>a priori</em> dogma.`
+                ]
+              }
+            ],
+            quote: `Stammler reconciled timeless justice with modern labour, environmental, and digital realities through "variable content."`
+          }
+        ]
+      },
+
+      'unit-3': {
+        unitNum: `Unit III`,
+        title: `Analytical School`,
+        thesis: `Also called the Positivist or Imperative School, it takes a developed legal system as given, analyzes its logical structure, and separates law as it "is" (state command) from what it "ought" to be.`,
+        tags: [`Bentham & Austin`, `Kelsen's Grundnorm`, `H.L.A. Hart`],
+        topics: [
+          {
+            id: `u3-overview`,
+            name: `Core Tenets & Bentham`,
+            kicker: `Foundations of Legal Positivism`,
+            subtitle: `Jeremy Bentham laid the imperative and utilitarian groundwork later systematized by John Austin.`,
+            blocks: [
+              {
+                title: `Analytical Approach`,
+                type: `default`,
+                items: [
+                  `<strong>Focus:</strong> Analyzes and classifies basic legal concepts logically, prioritizing law's relationship with the sovereign state.`,
+                  `<strong>Imperative School:</strong> C.K. Allen termed it the Imperative School because positive law is deduced from state authority.`,
+                  `<strong>Positivist Split:</strong> Strictly separates legal validity from ethical, religious, historical, or sociological inquiry.`
+                ]
+              },
+              {
+                title: `Jeremy Bentham's Utilitarianism`,
+                type: `default`,
+                items: [
+                  `<strong>Founder of Analytical Positivism:</strong> Viewed law as a declaration of volition of the sovereign in a state.`,
+                  `<strong>Theory of Pain &amp; Pleasure:</strong> Proper end of legislation is the principle of utility — <em>greatest happiness of the greatest number</em>.`,
+                  `<strong>Individualism:</strong> Function of law is to free individuals from restraint.`,
+                  `<strong>Criticism:</strong> Overestimated legislative power, underestimated judicial discretion and human complexity, and failed to balance individual vs. community interests.`
+                ]
+              }
+            ],
+            quote: `Bentham: "Nature has placed mankind under the governance of two sovereign masters, pain and pleasure."`
+          },
+          {
+            id: `u3-austin`,
+            name: `John Austin: Command Theory`,
+            kicker: `Father of English Jurisprudence`,
+            subtitle: `First Professor of Jurisprudence at London University; author of "The Province of Jurisprudence Determined."`,
+            blocks: [
+              {
+                title: `Definition & Three Elements`,
+                type: `default`,
+                items: [
+                  `<strong>Definition:</strong> "Aggregate of rules set by man as politically superior, or sovereign, to men as political subject."`,
+                  `<strong>Three Elements of Positive Law:</strong> <em>Command</em> + <em>Duty</em> + <em>Sanction</em> (coercive enforcement).`,
+                  `<strong>Taxonomy:</strong> Divided <em>Law Properly So Called</em> (Laws of God + Human Laws: Positive Laws vs. Other Laws) from <em>Law Improperly So Called</em> (fashion, metaphor, gravity).`,
+                  `<strong>Positive Morality:</strong> Customs, judicial decisions, and International Law lack sovereign command and are thus not law in the strict sense.`
+                ]
+              },
+              {
+                title: `Criticisms of Austin`,
+                type: `critique`,
+                items: [
+                  `Totally ignored historical facts and the binding force of immemorial custom.`,
+                  `Judge-made law (precedent) finds no logical place in his command model.`,
+                  `Overlooked laws conferring powers/privileges (e.g., making wills or contracts) that are not commands backed by sanction.`,
+                  `Dismissed constitutional conventions and International Law as mere "positive morality"; static rather than dynamic.`
+                ]
+              }
+            ],
+            quote: `C.K. Allen observed that "Austin is like a palm tree in jurisprudence" — influenced deeply by Hobbes's sovereignty.`
+          },
+          {
+            id: `u3-kelsen`,
+            name: `Hans Kelsen: Pure Theory`,
+            kicker: `Vienna University · Normative Science`,
+            subtitle: `Purified legal science from religion, ethics, sociology, and history by framing law as a hierarchy of "Ought" norms.`,
+            blocks: [
+              {
+                title: `Pyramid of Norms & Grundnorm`,
+                type: `default`,
+                items: [
+                  `<strong>Normative Science:</strong> Legal norms are <em>"Ought"</em> propositions, distinct from <em>"Is"</em> laws of physical sciences.`,
+                  `<strong>Grundnorm (Supreme Law):</strong> Initial hypothesis from which the entire legal order derives validity (e.g., Crown-in-Parliament in England).`,
+                  `<strong>Hierarchy:</strong> Authority flows downward from <em>Grundnorm</em> → <em>Superior Norms</em> → <em>Subordinate Norms</em>; State is synonymous with this legal order.`
+                ]
+              },
+              {
+                title: `4 Implications & Criticisms`,
+                type: `critique`,
+                items: [
+                  `<strong>4 Implications:</strong> (1) No dualism of Law &amp; State; (2) No public vs. private law split; (3) No natural vs. juristic person split; (4) Legal duties, not individual rights, are the essence of law.`,
+                  `<strong>Criticism 1:</strong> Concept of <em>Grundnorm</em> is vague, hypothetical, and difficult to locate in every actual legal system.`,
+                  `<strong>Criticism 2:</strong> Inadequate for modern law, which must interact with sociology, psychology, and economics; International Law cannot derive from a domestic Grundnorm.`
+                ]
+              }
+            ],
+            quote: `Kelsen: "State is a synonym of legal order which is nothing but a pyramid of norms."`
+          },
+          {
+            id: `u3-improvement-hart`,
+            name: `Kelsen vs. Austin & H.L.A. Hart`,
+            kicker: `Evolution Within Positivism`,
+            subtitle: `How Kelsen improved upon Austin's static command model, and how Hart reconstructed positivism in "The Concept of Law."`,
+            blocks: [
+              {
+                title: `5 Ways Kelsen Improved Over Austin`,
+                type: `positive`,
+                items: [
+                  `<strong>1. No State-Law Dualism:</strong> State is a unity of legal order, not an external commander above law.`,
+                  `<strong>2. Dynamic vs. Static:</strong> Kelsen's norm-generating hierarchy explains ongoing legal creation dynamically.`,
+                  `<strong>3. Non-Imperative:</strong> Sanction matters, but law need not take the narrow form of a sovereign's command.`,
+                  `<strong>4. Includes Customary Law:</strong> Recognizes customs as valid norms within the legal definition.`,
+                  `<strong>5. Includes International Law &amp; Unifies Public/Private Law:</strong> Treats International Law as true law, not mere morality.`
+                ]
+              },
+              {
+                title: `H.L.A. Hart's Reconstruction`,
+                type: `default`,
+                items: [
+                  `<strong>Critique of Command Model:</strong> Described Austin's model as "gunman situation writ large" — confluence of command, sanction, and sovereignty misses internal rule-acceptance.`,
+                  `<strong>Primary &amp; Secondary Rules:</strong> Law in <em>The Concept of Law</em> unites Primary Rules (duty-imposing) and Secondary Rules (recognition, change, adjudication).`,
+                  `<strong>Hart-Fuller Debate:</strong> Acknowledged that some shared morality ("minimum content of natural law") is essential for societal survival.`
+                ]
+              }
+            ],
+            quote: `Hart: A legal system emerges from the union of primary rules of obligation and secondary rules of recognition, change, and adjudication.`
+          }
+        ]
+      },
+
+      'unit-4': {
+        unitNum: `Unit IV`,
+        title: `Historical School`,
+        thesis: `Arising as a reaction against abstract Natural Law, the Historical School holds that law is found, not made — growing organically and unconsciously from the customs and spirit (Volksgeist) of a people.`,
+        tags: [`Savigny's Volksgeist`, `Maine: Status to Contract`, `Custom Precedes Statute`],
+        topics: [
+          {
+            id: `u4-savigny`,
+            name: `Savigny & Volksgeist`,
+            kicker: `Frederick Karl Von Savigny (1779–1861)`,
+            subtitle: `Berlin University jurist who compared law to language and opposed hasty codification in Germany.`,
+            blocks: [
+              {
+                title: `Theory of Volksgeist`,
+                type: `default`,
+                items: [
+                  `<strong>Core Thesis:</strong> Law is a product of the general consciousness (<em>Volksgeist</em>) and spirit of a people linked by historical, geographical, and cultural ties.`,
+                  `<strong>Like Language:</strong> Law is not universal; it varies with people and age, evolving unconsciously and organically.`,
+                  `<strong>Custom Over Legislation:</strong> Law is <em>found and not made</em>. Custom precedes legislation and is superior to it; legislation is the last stage.`,
+                  `<strong>Role of Jurists:</strong> As law grows complex, lawyers become the mouthpiece of popular consciousness — more important than legislators.`
+                ]
+              },
+              {
+                title: `Influence & Indian Context`,
+                type: `default`,
+                items: [
+                  `<strong>Works:</strong> <em>The Law of Possession</em>, <em>History of Roman Law</em>, <em>System of Modern Roman Law</em>.`,
+                  `<strong>Legacy:</strong> Called "Darwinian before Darwin and sociologist before sociologists"; influenced Maine, Vinogradoff, Pollock, and Holmes.`,
+                  `<strong>Indian Relevance:</strong> Indian customs and social reform statutes (labour laws, abolition of untouchability) reflect evolving popular consciousness — though India rejected his ban on codification.`
+                ]
+              }
+            ],
+            quote: `"Law grows with the growth and strengthens with the strength of the people, and finally dies away as the nation loses its nationality."`
+          },
+          {
+            id: `u4-maine`,
+            name: `Sir Henry Maine: Legal Evolution`,
+            kicker: `Comparative Jurisprudence · "Ancient Law"`,
+            subtitle: `Called the "Social Darwinist," Maine improved on Savigny by comparing Eastern static and Western progressive societies.`,
+            blocks: [
+              {
+                title: `Static vs. Progressive Societies`,
+                type: `default`,
+                items: [
+                  `<strong>Two Notions of Law:</strong> Associated with the notion of <em>order</em> and the notion of <em>force</em>.`,
+                  `<strong>Static Societies:</strong> Do not progress beyond spontaneous custom; stationary condition is the historical rule (e.g., traditional theocratic/religious societies).`,
+                  `<strong>Progressive Societies:</strong> Continue developing law beyond ancient codes; progress is the historical exception.`
+                ]
+              },
+              {
+                title: `3 Instruments of Legal Change`,
+                type: `positive`,
+                items: [
+                  `<strong>1. Legal Fiction:</strong> Assumption concealing that a rule has changed in operation while its letter remains unchanged (e.g., "The King is dead, long live the King"). Stone called fictions "swaddling clothes of legal change."`,
+                  `<strong>2. Equity:</strong> Rules appealing to conscience claiming superior sanctity to cure common-law defects (absence/inadequacy of remedy, excessive formalism).`,
+                  `<strong>3. Legislation:</strong> Direct, systematic law-making by an empowered legislature.`
+                ]
+              }
+            ],
+            quote: `Maine: "The stationary condition of the human race is the rule, the progress is the exception."`
+          },
+          {
+            id: `u4-status-contract`,
+            name: `Status to Contract & Critique`,
+            kicker: `Disintegration of Status`,
+            subtitle: `How individual legal obligation replaced family dependency — and why modern welfare legislation partly reversed the trend.`,
+            blocks: [
+              {
+                title: `From Status to Contract`,
+                type: `default`,
+                items: [
+                  `<strong>Dissolution of Family Dependency:</strong> The individual steadily replaced the family as the basic unit of civil law.`,
+                  `<strong>Famous Maxim:</strong> "The movement of the progressive societies has hitherto been a movement from <em>status to contract</em>."`,
+                  `<strong>Historical Examples:</strong> Industrial Revolution transformed peasants into wage-contracting workers; industrial North (free contract) triumphed over feudal South (status/slavery) in US Civil War.`
+                ]
+              },
+              {
+                title: `Modern "Status Fetters" & Critique`,
+                type: `critique`,
+                items: [
+                  `<strong>Return of Status Fetters:</strong> Social welfare statutes — Workmen's Compensation Act, Minimum Wages Act, Factory Act — restrict free contract to protect workers.`,
+                  `<strong>Collective Bargaining:</strong> Trade union agreements replace individual bargaining, binding members to collective terms.`,
+                  `<strong>Dr. Friedmann's Critique:</strong> Global trends are not uniform; equating progress strictly with "status to contract" oversimplifies retrogressive or mixed welfare developments.`
+                ]
+              }
+            ],
+            quote: `"The individual is steadily substituted for the family, as the unit of which civil laws take account."`
+          },
+          {
+            id: `u4-vs-analytical`,
+            name: `Analytical vs. Historical School`,
+            kicker: `Textbook 5-Point Comparison`,
+            subtitle: `Direct structural contrast between Austin's state-centric positivism and Savigny's custom-centric historicism.`,
+            blocks: [
+              {
+                title: `Origin, Sovereign & Primary Law`,
+                type: `default`,
+                items: [
+                  `<strong>1. Origin of Law:</strong> Analytical holds law is <em>made by the state</em>; Historical holds law is <em>found and not made</em>.`,
+                  `<strong>2. State &amp; Sovereign:</strong> Analytical says without a sovereign there can be no law; Historical says law is <em>antecedent to the state</em>.`,
+                  `<strong>3. Primary Form:</strong> Analytical treats <em>statute</em> as main law; Historical treats <em>custom</em> as main law.`
+                ]
+              },
+              {
+                title: `Enforcement & Status of Custom`,
+                type: `default`,
+                items: [
+                  `<strong>4. Enforcement:</strong> Analytical requires enforcement by sovereign authority; Historical views law as independent of political authority.`,
+                  `<strong>5. Validity of Custom:</strong> Analytical holds custom is not law until validated by court or legislature; Historical holds custom is a formal source from which legislation and precedent derive authority.`
+                ]
+              }
+            ],
+            quote: `While Analytical jurisprudence looks to sovereign command at a fixed moment, Historical jurisprudence traces the "hidden nine-tenths" of the legal iceberg.`
+          }
+        ]
+      },
+
+      'unit-5': {
+        unitNum: `Unit V`,
+        title: `Sociological School`,
+        thesis: `Emerging against both barren positivism and Savigny's historical pessimism, the Sociological School treats law as a functional social phenomenon and a purposeful instrument of social reform and harmony.`,
+        tags: [`Living Law`, `Social Solidarity`, `Social Engineering`],
+        topics: [
+          {
+            id: `u5-principles`,
+            name: `Background & 5 Principles`,
+            kicker: `Origins & Methodology`,
+            subtitle: `Bridging the widening gulf between formal legal rules and rapid socio-economic transformation.`,
+            blocks: [
+              {
+                title: `Why It Emerged`,
+                type: `default`,
+                items: [
+                  `<strong>Reaction to Austin:</strong> Discredited barren positivism that reduced law to coercive state power while rejecting morality and justice.`,
+                  `<strong>Reaction to Savigny:</strong> Rejected "historical pessimism" and adoration of past traditions that blocked conscious reform and bred narrow nationalism.`,
+                  `<strong>Synthesis:</strong> Unites law with philosophy, psychology, history, and social sciences (Montesquieu, Weber, Durkheim, Bentham, Mill).`
+                ]
+              },
+              {
+                title: `Five Fundamental Principles`,
+                type: `positive`,
+                items: [
+                  `<strong>1. Functional Focus:</strong> Views legal institutions as tools to sub-serve varying social and individual interests.`,
+                  `<strong>2. Social Purpose:</strong> Emphasizes present social needs rather than arbitrary commands or dead traditions.`,
+                  `<strong>3. Pragmatic Adjustment:</strong> Places the human factor at the center, relegating formal logic to an instrument.`,
+                  `<strong>4. Conflict Resolution:</strong> Uses legal and extra-legal tools to promote harmony and balance of interests.`,
+                  `<strong>5. Mutual Interaction:</strong> Studies how law and society transform each other — making law a "substitute for revolution."`
+                ]
+              }
+            ],
+            quote: `Law cannot shut its eyes to complex social problems; it acts as a healer, reconciler, and guarantor of peaceful change.`
+          },
+          {
+            id: `u5-ehrlich`,
+            name: `Eugen Ehrlich: Living Law`,
+            kicker: `Propounder of Sociological School`,
+            subtitle: `Law resides in the everyday social associations of the community rather than solely in legislative statute books.`,
+            blocks: [
+              {
+                title: `Theory of Living Law`,
+                type: `default`,
+                items: [
+                  `<strong>Found in Social Facts:</strong> The real law of a community is found in social facts and usages regulating daily life, not merely made by formal state sources.`,
+                  `<strong>Partial Reflection:</strong> Norms governing social life are only partly reflected in formal statutes and court decisions.`,
+                  `<strong>Focus on the Present:</strong> Like Savigny, Ehrlich accepted spontaneous evolution of law, but stressed <em>existing society</em> rather than the distant past.`
+                ]
+              },
+              {
+                title: `Practical Implication`,
+                type: `positive`,
+                items: [
+                  `Judges and legislators must study actual social practices (commercial customs, family norms, workplace habits) before enacting or applying rules.`,
+                  `Legislation divorced from the "living law" of society risks becoming dead letter or creating social friction.`
+                ]
+              }
+            ],
+            quote: `"The essential body of legal rules is always based on social facts; these facts regulate social relations and are called Living Law."`
+          },
+          {
+            id: `u5-ihering-duguit`,
+            name: `Ihering & Léon Duguit`,
+            kicker: `Purpose, Struggle & Social Solidarity`,
+            subtitle: `Two continental pillars defining law through collective social survival and human interdependence.`,
+            blocks: [
+              {
+                title: `Rudolf von Ihering ("Spirit of Law")`,
+                type: `default`,
+                items: [
+                  `<strong>Definition:</strong> "The form of the guarantee of the conditions of life of society, assured by State's power of constraint."`,
+                  `<strong>Three Essentials:</strong> (1) Law is one means of social control; (2) Law serves a <em>social</em> (not merely individual) purpose; (3) Coercive character.`,
+                  `<strong>Constant Struggle:</strong> Legal development is neither spontaneous nor peaceful, but the product of constant struggle for peace and order; society is its center of gravity.`
+                ]
+              },
+              {
+                title: `Léon Duguit (Social Solidarity)`,
+                type: `default`,
+                items: [
+                  `<strong>Law as Social Fact:</strong> Defined law as "essentially and exclusively a social fact."`,
+                  `<strong>Principle of Social Solidarity:</strong> The central fact of society is mutual interdependence of humans — no one can survive without fellow citizens' services.`,
+                  `<strong>Division of Labour:</strong> Division of labour drives social cohesion; state power is justified only insofar as it promotes social solidarity.`
+                ]
+              }
+            ],
+            quote: `Duguit: Interdependence and division of labour bind society together; law is valid when it advances Social Solidarity.`
+          },
+          {
+            id: `u5-pound`,
+            name: `Roscoe Pound: Social Engineering`,
+            kicker: `Dean, Harvard Law School · American Sociological Jurisprudence`,
+            subtitle: `Conceived law as "social engineering" designed to satisfy maximum human wants with minimum friction and waste.`,
+            blocks: [
+              {
+                title: `Law as Social Engineering`,
+                type: `default`,
+                items: [
+                  `<strong>Works:</strong> <em>Spirit of Common Law</em> and <em>Law and Morals</em>.`,
+                  `<strong>Core Task:</strong> Balance and reconcile competing political, economic, and ethical interests to accelerate social order and avoid conflict.`,
+                  `<strong>Three Categories of Interests:</strong> <em>Private Interests</em> (individual personality, domestic, property), <em>Public Interests</em> (state preservation, state as guardian), and <em>Social Interests</em> (peace, order, general morals, conservation).`
+                ]
+              },
+              {
+                title: `Criticisms of Pound`,
+                type: `critique`,
+                items: [
+                  `<strong>Dynamic Omission:</strong> Critics note an important part of law develops organically inside society according to changing needs, which Pound's top-down "engineering" underplays.`,
+                  `<strong>Pluralistic Limits:</strong> Pound's balancing calculus struggles in deeply diverse societies containing religious minorities with irreconcilable value claims.`
+                ]
+              }
+            ],
+            quote: `Pound viewed law as social engineering: satisfying as many social claims and expectations as possible through politically organized society.`
+          }
+        ]
+      },
+
+      'unit-6': {
+        unitNum: `Unit VI`,
+        title: `American Modern Realist School`,
+        thesis: `An extreme wing of the Sociological School (termed a "gloss" by Julius Stone), Legal Realism rejects textbook rules and natural abstractions, defining law strictly by what courts actually do in practice.`,
+        tags: [`Law in Action`, `Bad Man Theory`, `Fact-Skepticism`],
+        topics: [
+          {
+            id: `u6-characteristics`,
+            name: `Core Thesis & Goodhart's 5 Traits`,
+            kicker: `Law in Books vs. Law in Action`,
+            subtitle: `Realists shift focus from abstract statutes to judicial behavior, trial facts, and social consequences.`,
+            blocks: [
+              {
+                title: `Meaning & Contribution`,
+                type: `default`,
+                items: [
+                  `<strong>Pragmatic Positivism:</strong> Demonstrates futility of rigid natural law concepts; emphasizes gap between <em>law in books</em> and <em>law in action</em>.`,
+                  `<strong>Judicial Liberation:</strong> Jerome Frank noted realism liberates judges from enslavement to rigid concepts to weigh social ground realities.`,
+                  `<strong>Modernization:</strong> Prof. Friedmann viewed it as an effort to rationalize and modernize judicial administration using scientific methods.`
+                ]
+              },
+              {
+                title: `Goodhart's 5 Characteristics`,
+                type: `default`,
+                items: [
+                  `<strong>1. Fact-Driven Predictability:</strong> No definiteness above law; predictability depends on concrete facts before the court.`,
+                  `<strong>2. Anti-Formalism:</strong> Courts often reach decisions on emotive rather than purely formal logical grounds.`,
+                  `<strong>3. Psychological Focus:</strong> Stresses psychological insight to understand judicial behavior.`,
+                  `<strong>4. Skepticism of Terminology:</strong> Opposes rigid legal jargon as a tacit means of masking uncertainty.`,
+                  `<strong>5. Consequentialism:</strong> Evaluates every legal rule by its real-world practical <em>effects</em>.`
+                ]
+              }
+            ],
+            quote: `Realism studies not what statutes claim on paper, but what courts actually enforce when authority is challenged.`
+          },
+          {
+            id: `u6-holmes`,
+            name: `Justice Oliver Wendell Holmes`,
+            kicker: `1841–1935 · US Supreme Court`,
+            subtitle: `Originator of Legal Realism whose 1897 address and "The Common Law" launched pragmatic American jurisprudence.`,
+            blocks: [
+              {
+                title: `The "Bad Man" Theory`,
+                type: `default`,
+                items: [
+                  `<strong>Vantage Point:</strong> To know what law is, view it through the eyes of a "bad man" who cares nothing for ethical axioms, only material consequences.`,
+                  `<strong>Judicial Prophecies:</strong> The bad man wants to know what Massachusetts or English courts are actually likely to do in fact.`,
+                  `<strong>Definition of Law:</strong> "A statement of the circumstances in which public force will be brought to bear upon through courts."`
+                ]
+              },
+              {
+                title: `Pragmatism & Judicial Role`,
+                type: `default`,
+                items: [
+                  `<strong>Collective Interests:</strong> Viewed law as a practical means to protect and promote collective group interests over isolated individual claims.`,
+                  `<strong>Living Adaptation:</strong> Over 30 years on the US Supreme Court convinced Holmes that judges turn law to life's changing needs while grounding theory in history.`
+                ]
+              }
+            ],
+            quote: `"The prophecies of what the courts will do in fact, and nothing more pretentious, are what I mean by the law."`
+          },
+          {
+            id: `u6-frank-cardozo`,
+            name: `Jerome Frank, Cardozo & Gray`,
+            kicker: `Fact-Skepticism & Judicial Law-Making`,
+            subtitle: `Judge Jerome Frank challenged the "basic myth" of legal certainty, while Gray and Cardozo centered judicial declaration.`,
+            blocks: [
+              {
+                title: `Jerome N. Frank (1889–1957)`,
+                type: `default`,
+                items: [
+                  `<strong>"Law and the Modern Mind" (1930):</strong> Argued <em>"certainty of law is a legal myth"</em> — people crave certainty out of a childhood "father-complex."`,
+                  `<strong>Rule-Skeptic to Fact-Skeptic:</strong> After becoming a judge (1941), Frank focused on errors in trial-court fact-finding (witness bias, evidence errors).`,
+                  `<strong>Balance:</strong> Did not discard all legal principles, but urged evaluating each case's unique facts under changing social conditions.`
+                ]
+              },
+              {
+                title: `Cardozo, Gray & Criticisms`,
+                type: `critique`,
+                items: [
+                  `<strong>Benjamin Cardozo:</strong> Law is a rule established to justify a prediction with reasonable certainty that courts will enforce it if challenged.`,
+                  `<strong>John Chipman Gray:</strong> "Courts put life in dead words of statute" — all law is ultimately what judges declare.`,
+                  `<strong>Criticism:</strong> Freudian "father-complex" analysis was dismissed as unnecessary; overstated unpredictability while ignoring clear statutory law applied routinely by courts.`
+                ]
+              }
+            ],
+            quote: `Frank: It is improper for lawyers and judges to cling to the myth of absolute certainty in the name of precedent or codification.`
+          },
+          {
+            id: `u6-emerging`,
+            name: `Comparative, Synthetic & Economic`,
+            kicker: `Contemporary Extensions in Unit VI`,
+            subtitle: `Modern schools bridging national legal systems and synthesizing analytical, historical, and social methods.`,
+            blocks: [
+              {
+                title: `Comparative & Synthetic Schools`,
+                type: `default`,
+                items: [
+                  `<strong>Comparative School:</strong> Pragmatic scientific study comparing different legal systems worldwide to adopt superior legal methods based on others' experience.`,
+                  `<strong>Synthetic School (Dr. M.J. Sethna):</strong> Founded by Indian jurist Dr. M.J. Sethna; holds jurisprudence must simultaneously be analytical, historical, comparative, and sociological.`
+                ]
+              },
+              {
+                title: `Amalgam & Economic Turn`,
+                type: `positive`,
+                items: [
+                  `<strong>Social Progress:</strong> Synthetic jurisprudence combines insights from social studies to recommend progressive reforms as society advances.`,
+                  `<strong>Economic School:</strong> Introduced alongside these modern schools with Karl Marx (<em>Das Kapital</em>) as chief exponent, paving the way for Unit VII.`
+                ]
+              }
+            ],
+            quote: `Dr. M.J. Sethna's Synthetic School rejects one-sided reductionism, uniting analytical, historical, comparative, and sociological lenses.`
+          }
+        ]
+      },
+
+      'unit-7': {
+        unitNum: `Unit VII`,
+        title: `Economic & Marxist Approach`,
+        thesis: `Encompassing both Utilitarian Economic Analysis of Law and Marxist legal theory, this unit examines how material production, wealth, utility, and class power dictate the content and administration of law.`,
+        tags: [`Economic Analysis`, `4 Marxist Doctrines`, `Neo-Marxist Critiques`],
+        topics: [
+          {
+            id: `u7-eal`,
+            name: `Economic Analysis & Utilitarianism`,
+            kicker: `Law & Economics · Rational Maximizer`,
+            subtitle: `Using economic tools of utility, optimality, and price theory to evaluate legal rules and societal welfare.`,
+            blocks: [
+              {
+                title: `Economics & Jurisprudence Linked`,
+                type: `default`,
+                items: [
+                  `<strong>Shared End:</strong> Economics (science of wealth creation/distribution under scarcity) and Jurisprudence (making/enforcing law for justice) both pursue societal welfare.`,
+                  `<strong>Interplay:</strong> Price shifts (e.g., fall in corn prices) affect not only wheat prices but also crime rates — analyzed via <em>Economic Analysis of Law</em>.`,
+                  `<strong>Rational Maximizer:</strong> Assumes humans act on self-interest/utility (seeking own happiness, unlike selfishness which harms others).`
+                ]
+              },
+              {
+                title: `Utilitarian Foundation (Bentham)`,
+                type: `default`,
+                items: [
+                  `<strong>Sovereign Masters:</strong> Pain and pleasure govern what we do and ought to do; law rears the fabric of felicity by reason.`,
+                  `<strong>Act Utilitarianism:</strong> Rightness of an action is judged by the good or bad consequences of that specific action itself.`,
+                  `<strong>Rule Utilitarianism:</strong> Rightness is judged by the consequences of the general rule when performed by everyone in similar circumstances.`
+                ]
+              }
+            ],
+            quote: `Economics provides a rigorous analytical tool for evaluating legal preferences, enforcement costs, and welfare outcomes.`
+          },
+          {
+            id: `u7-marx-base`,
+            name: `Marx & Engels: Base & Superstructure`,
+            kicker: `Dialectical Materialism`,
+            subtitle: `Inverting Hegelian idealism, Marx and Engels argued that economic relations of production determine legal and political institutions.`,
+            blocks: [
+              {
+                title: `Philosophical Inversion`,
+                type: `default`,
+                items: [
+                  `<strong>Hegel vs. Marx:</strong> Hegel held history unfolds through conflict of ideas ("reality is a reflection of an idea"); Marx held <em>"ideas are reflections of reality"</em> (material/economic forces).`,
+                  `<strong>Base &amp; Superstructure:</strong> Economic base (mode &amp; relations of production) determines the superstructure (law, politics, religion, culture, ideology).`,
+                  `<strong>Iconoclastic Impulse:</strong> Emerged against formal positivism (Austin) which appeared to cast a cloak of legality around working-class injustice.`
+                ]
+              },
+              {
+                title: `Historical Stages of Class & Law`,
+                type: `default`,
+                items: [
+                  `<strong>Primitive Tribal Society:</strong> Equal commodity distribution; no class division or state antithesis.`,
+                  `<strong>Capitalist State:</strong> Unequal distribution splits capital (bourgeoisie) and labour (proletariat); minority exploits working majority through law.`,
+                  `<strong>Communist Future:</strong> Proletarian revolution establishes dictatorship of the proletariat, abolishes private property, and creates a classless society.`
+                ]
+              }
+            ],
+            quote: `Marxist jurisprudence rejects formal legal equality in labour law as a mask over workplace exploitation and unequal bargaining power.`
+          },
+          {
+            id: `u7-doctrines`,
+            name: `4 Marxist Doctrines of Law`,
+            kicker: `Core Legal Propositions`,
+            subtitle: `Marx and Engels' scattered writings crystallize into four fundamental doctrines regarding law and the state.`,
+            blocks: [
+              {
+                title: `Determinism & Class Domination`,
+                type: `default`,
+                items: [
+                  `<strong>1. Economic Determination of Law:</strong> Law is merely a superstructure resting on an economic system; economic facts are antecedent to law.`,
+                  `<strong>2. Class Character of Law:</strong> Law is an instrument of domination — first used by bourgeoisie to subjugate workers, then by proletariat to eliminate capitalists.`
+                ]
+              },
+              {
+                title: `State Identity & Withering Away`,
+                type: `default`,
+                items: [
+                  `<strong>3. Identity of Law &amp; State:</strong> Both emerged from unequal property relations and together form a coercive apparatus ("an iron fist in the velvet glove").`,
+                  `<strong>4. Withering Away of Law &amp; State:</strong> Once a classless communist society removes inequality and exploitation, both state and law lose purpose and wither away.`,
+                  `<strong>Ideological Apparatus:</strong> Disseminates "false consciousness" of judicial neutrality, separation of powers, and formal equality.`
+                ]
+              }
+            ],
+            quote: `D.N. Pritt: "A class holding state power is the maker of law, and it makes it in accordance with its class interest."`
+          },
+          {
+            id: `u7-neomarxist`,
+            name: `Pashukanis, Renner, Gramsci & Baxi`,
+            kicker: `Neo-Marxist Developments`,
+            subtitle: `Later Marxist and sociological jurists refined economic determinism by recognizing law's relative autonomy and cultural hegemony.`,
+            blocks: [
+              {
+                title: `Pashukanis, Renner & Gramsci`,
+                type: `default`,
+                items: [
+                  `<strong>Evgeny Pashukanis:</strong> Viewed law as a key instrument of capitalist class rule over workers.`,
+                  `<strong>Karl Renner:</strong> Showed stable legal concepts (property, contract) change social function over time and can actively reshape social/economic conditions.`,
+                  `<strong>Antonio Gramsci &amp; Frankfurt School:</strong> Gramsci highlighted ideological consent/hegemony via media, education, and law; Frankfurt School linked Marxism to social psychology under technocracy.`
+                ]
+              },
+              {
+                title: `State Autonomy & Upendra Baxi`,
+                type: `positive`,
+                items: [
+                  `<strong>Nicos Poulantzas:</strong> Coined <em>"relative autonomy of state"</em> — though structurally capitalist, the state retains partial autonomy depending on class hegemony.`,
+                  `<strong>Theda Skocpol:</strong> State is an autonomous structure with its own logic and interests.`,
+                  `<strong>Upendra Baxi (Indian Jurist):</strong> Modern law performs distinct functions <em>against</em> the dominating class and <em>for</em> the dominated through relative autonomy of legislation, adjudication, administration, and enforcement.`
+                ]
+              }
+            ],
+            quote: `Sumner: Law is an ideological form reflecting class inequality and the rough consensus of the hegemonic bloc.`
+          },
+          {
+            id: `u7-criticism`,
+            name: `Criticisms & Counter-Evidence`,
+            kicker: `Limits of Economic Determinism`,
+            subtitle: `Pluralist jurists and economic historians challenge the view that law is solely an oppressive class weapon.`,
+            blocks: [
+              {
+                title: `Pluralist & Institutional Critiques`,
+                type: `critique`,
+                items: [
+                  `<strong>Not Solely Repression:</strong> Law balances competing interests, preserves security and moral standards, and restrains class oppression via an independent judiciary.`,
+                  `<strong>Consensus &amp; Mediation:</strong> Critics hold law represents societal consensus, value-neutral public order, and mediation in pluralistic democracies.`,
+                  `<strong>Utopian Prediction:</strong> The predicted "withering away" of law and state did not occur in socialist states.`
+                ]
+              },
+              {
+                title: `Weber, Hartwell & Horowitz`,
+                type: `default`,
+                items: [
+                  `<strong>Max Weber:</strong> Argued law is not passive; legal systems can actively alter economic development.`,
+                  `<strong>Hartwell:</strong> Legal institutions possess internal autonomy, acting as exogenous variables in economic change.`,
+                  `<strong>Morton Horowitz:</strong> American study showed the legal profession allied with mercantile classes, actively redesigning the economic base.`
+                ]
+              }
+            ],
+            quote: `Critics note Marxist theory oversimplifies legal complexity and undervalues legal reform in advancing social justice.`
+          }
+        ]
+      }
+    };
+
+    // Comprehensive 31 Jurists Database (All grounded in Kamkus Jurisprudence-I)
+    const JURISTS_DATA = [
+      {
+        id: `salmond`,
+        name: `Sir John Salmond`,
+        school: `Intro`,
+        era: `1862–1924`,
+        view: `Science of the first principles of civil law (law of the state).`,
+        work: `Jurisprudence · Generic vs. Specific`,
+        details: `Divided widest jurisprudence into Civil, International, and Natural; Specific Civil Jurisprudence into Analytical, Historical, and Ethical. Classified 8 kinds of law and Formal vs. Material sources (Legislation, Precedent, Custom, Convention, Equity).`,
+        criticism: `C.K. Allen criticized Salmond for giving too little importance to historical sources of law.`
+      },
+      {
+        id: `austin`,
+        name: `John Austin`,
+        school: `Analytical`,
+        era: `1790–1859`,
+        view: `Philosophy of positive law: aggregate of rules set by political superior (sovereign) to subjects.`,
+        work: `The Province of Jurisprudence Determined`,
+        details: `Father of English Jurisprudence. Law properly so called comprises Command + Duty + Sanction. Divided jurisprudence into General and Particular. Termed customs, precedent, and International Law "positive morality."`,
+        criticism: `Ignored custom, judge-made law, power-conferring rules, conventions, and International Law; static command model.`
+      },
+      {
+        id: `holland`,
+        name: `Thomas Erskine Holland`,
+        school: `Analytical`,
+        era: `1835–1926`,
+        view: `Formal science of positive law — underlying fundamental principles rather than concrete rules.`,
+        work: `Elements of Jurisprudence`,
+        details: `Criticized Austin's "particular jurisprudence" (science itself cannot be particular, only its material). Viewed International Law as positive morality rather than true law.`,
+        criticism: `Jurisprudence is concerned not merely with actual positive law, but also with normative and ideal law.`
+      },
+      {
+        id: `bentham`,
+        name: `Jeremy Bentham`,
+        school: `Analytical`,
+        era: `1748–1832`,
+        view: `Imperative declaration of sovereign volition; divided into Expository ("is") and Censorial ("ought").`,
+        work: `Limits of Jurisprudence · Utilitarianism`,
+        details: `Founder of analytical positivism and Utilitarianism ("Theory of Pain and Pleasure"): legislation must maximize greatest happiness of the greatest number. Coined "International Law" (1780).`,
+        criticism: `Overestimated legislative power, underestimated individual discretion and human complexity, and failed to balance individual vs. community interests.`
+      },
+      {
+        id: `kelsen`,
+        name: `Hans Kelsen`,
+        school: `Analytical`,
+        era: `1881–1973`,
+        view: `Pure normative science ("Ought" norms), purified from ethics, sociology, history, and religion.`,
+        work: `Pure Theory of Law · Grundnorm`,
+        details: `State is synonymous with legal order — a dynamic pyramid of norms deriving validity from a hypothetical Grundnorm. Included Customary and International Law; rejected State-Law and Public/Private dualisms.`,
+        criticism: `Grundnorm is vague and hard to trace in real systems; overly isolated from sociology, economics, and psychology.`
+      },
+      {
+        id: `hart`,
+        name: `H.L.A. Hart`,
+        school: `Analytical`,
+        era: `1907–1992`,
+        view: `Legal system is a union of Primary (duty-imposing) and Secondary (recognition, change, adjudication) rules.`,
+        work: `The Concept of Law · Hart-Fuller Debate`,
+        details: `Critiqued Austin's command/sanction model as incomplete. Restated a "minimum content of Natural Law" based on human survival as a shared goal (society is not a suicide club).`,
+        criticism: `Debated by Fuller over whether law's internal morality is strictly procedural or substantively moral.`
+      },
+      {
+        id: `stone`,
+        name: `Prof. Julius Stone`,
+        school: `Intro`,
+        era: `1907–1985`,
+        view: `"Lawyer's extraversion" — examining legal precepts, ideals, and techniques using other disciplines.`,
+        work: `Province & Function of Law`,
+        details: `Viewed Legal Realism as a gloss on the sociological approach, and described legal fictions as "swaddling clothes of legal change."`,
+        criticism: `Broad interdisciplinary scope makes strict boundaries of jurisprudence harder to delineate.`
+      },
+      {
+        id: `paton`,
+        name: `Prof. G.W. Paton`,
+        school: `Intro`,
+        era: `1902–1985`,
+        view: `Science explaining the relationship between law, its concepts, and the life of society.`,
+        work: `A Textbook of Jurisprudence`,
+        details: `Jurisprudence studies the methods by which legal institutions solve varying social needs rather than cataloguing uniform rules across nations.`,
+        criticism: `Treats jurisprudence primarily as a functional-sociological inquiry rather than pure formal analysis.`
+      },
+      {
+        id: `allen`,
+        name: `Sir C.K. Allen`,
+        school: `Intro`,
+        era: `1887–1966`,
+        view: `Scientific synthesis of the essential principles of law.`,
+        work: `Law in the Making`,
+        details: `Called the Analytical School "imperative" and described Austin as "like a palm tree in jurisprudence." Criticized Salmond for undervaluing historical sources.`,
+        criticism: `Synthesizing diverse schools leaves tension between normative ideals and positive authority.`
+      },
+      {
+        id: `ulpian-cicero`,
+        name: `Ulpian & Cicero`,
+        school: `Intro`,
+        era: `Classical Roman`,
+        view: `Knowledge of things human and divine, science of just and unjust (Ulpian); philosophical knowledge of law (Cicero).`,
+        work: `Roman Jurisprudence (Jus Naturale)`,
+        details: `Roman jurists gave Natural Law practical cosmopolitan force through Jus civile (citizens), Jus gentium (all peoples), and Jus naturale.`,
+        criticism: `Blended theology, ethics, and positive law without clear analytical boundaries.`
+      },
+      {
+        id: `heraclitus-socrates`,
+        name: `Heraclitus & Socrates`,
+        school: `Natural Law`,
+        era: `530–399 B.C.`,
+        view: `Law of Nature rests on destiny, order, and reason (Heraclitus); "Human Insight" judges law (Socrates).`,
+        work: `Early Greek Moral Philosophy`,
+        details: `Socrates posited human insight to distinguish good from bad, yet obeyed positive law by drinking poison to preserve civic stability. Supported by Plato.`,
+        criticism: `Relies on subjective inner moral insight without institutional safeguards against unjust positive statutes.`
+      },
+      {
+        id: `aristotle`,
+        name: `Aristotle`,
+        school: `Natural Law`,
+        era: `384–322 B.C.`,
+        view: `Man possesses reason as part of nature; law discovered by reason is "natural justice" from conscience.`,
+        work: `Greek Teleological Natural Law`,
+        details: `Positive law should incorporate Natural Law, yet must be obeyed and reformed rather than broken. Viewed natural justice as superior to purely mental positive law.`,
+        criticism: `Defended slavery as a "natural" institution, illustrating how natural law can rationalize prevailing hierarchies.`
+      },
+      {
+        id: `aquinas`,
+        name: `St. Thomas Aquinas`,
+        school: `Natural Law`,
+        era: `1225–1274`,
+        view: `"An ordinance of reason for the common good made by him who has the care of the community and promulgated."`,
+        work: `Fourfold Classification of Law`,
+        details: `Classified Eternal Law, Natural Law (via reason), Divine Law (Scriptures), and Human/Positive Law (valid only if compatible with Natural/Eternal Law). Justified private property.`,
+        criticism: `Positioned the Church as supreme interpreter of Divine Law over secular positive legislation.`
+      },
+      {
+        id: `grotius`,
+        name: `Hugo Grotius`,
+        school: `Natural Law`,
+        era: `1583–1645`,
+        view: `Political society rests on social contract; Law of Nature is discoverable by man's "right reason."`,
+        work: `Founder of Modern International Law`,
+        details: `Broke from scholastic theology toward self-supporting reason. Asserted sovereign equality and freedom of states while prioritizing political stability and international peace.`,
+        criticism: `Inconsistent in holding the ruler bound by Natural Law yet insisting subjects must never disobey even a bad ruler.`
+      },
+      {
+        id: `hobbes`,
+        name: `Thomas Hobbes`,
+        school: `Natural Law`,
+        era: `1558–1679`,
+        view: `Social contract surrenders individual freedom to an absolute sovereign to escape chaotic fear.`,
+        work: `Leviathan · Absolutist Contract`,
+        details: `Life in state of nature was "solitary, poor, nasty, brutish and short." Used Natural Law to defend monarchic order and stability; sovereign's duty under Natural Law is merely moral.`,
+        criticism: `Subjects retain no enforceable rights against the sovereign; sacrifices liberty for absolute order.`
+      },
+      {
+        id: `locke`,
+        name: `John Locke`,
+        school: `Natural Law`,
+        era: `1632–1704`,
+        view: `Government and law exist solely to uphold retained Natural Rights: life, liberty, and property.`,
+        work: `Limited Government & Laissez Faire`,
+        details: `State of nature was a golden age (property insecure). Citizens surrendered only partial enforcement power; if government fails its trust, its laws lose validity and it may be overthrown.`,
+        criticism: `19th-century laissez-faire individualism later strained under industrial labour inequalities.`
+      },
+      {
+        id: `rousseau`,
+        name: `Jean-Jacques Rousseau`,
+        school: `Natural Law`,
+        era: `1712–1778`,
+        view: `Hypothetical contract surrenders rights to the community as a whole — the "General Will."`,
+        work: `People's Sovereignty & General Will`,
+        details: `State and laws must conform to General Will or be discarded; obeying General Will means obeying one's own will for freedom and equality.`,
+        criticism: `Equating state, law, sovereignty, and General Will risks majoritarian coercion if General Will is ill-defined.`
+      },
+      {
+        id: `kant`,
+        name: `Immanuel Kant`,
+        school: `Natural Law`,
+        era: `1724–1804`,
+        view: `Action is right only if it co-exists with every person's free will according to universal law.`,
+        work: `Critique of Pure Reason · Categorical Imperative`,
+        details: `Social contract grounded in reason, not history. Expounded Categorical Imperative (self-determination via conscience), Autonomy of Will, and separation of powers; state's sole role is observing law.`,
+        criticism: `Purely formal universalizability lacks concrete socio-economic content for welfare regulation.`
+      },
+      {
+        id: `stammler`,
+        name: `Rudolf Stammler`,
+        school: `Natural Law`,
+        era: `1856–1938`,
+        view: `"Natural Law with a Variable Content": constant formal concept of law, variable social content.`,
+        work: `20th-Century Revival · Just Law`,
+        details: `Defined law as "species of will, others-regarding, self-authoritative and inviolable." Just law requires Principles of Respect and Community Participation to harmonize societal purposes.`,
+        criticism: `Formal criteria of respect and participation leave wide discretion in deciding concrete distributive disputes.`
+      },
+      {
+        id: `kohler`,
+        name: `Josef Kohler`,
+        school: `Natural Law`,
+        era: `1849–1919`,
+        view: `Standard of conduct urging reasonable life; law is an evolving product of civilization.`,
+        work: `Neo-Hegelian Cultural Evolution`,
+        details: `Rejected static eternal law; law advances with society's moral, intellectual, and cultural progress while pursuing universal ideals through culturally relative methods.`,
+        criticism: `Cultural relativism makes it difficult to critique oppressive norms embedded within a civilization.`
+      },
+      {
+        id: `fuller-finnis`,
+        name: `Lon Fuller & John Finnis`,
+        school: `Natural Law`,
+        era: `20th Century`,
+        view: `Reason in legal ordering and social moral discovery (Fuller); practical reasonableness & basic goods (Finnis).`,
+        work: `Natural Law & Natural Rights (Finnis)`,
+        details: `Fuller rejected absolute dogmas while affirming shared purposes and reason; Finnis drew on Aristotle and Aquinas to ground law in objective pre-moral basic goods.`,
+        criticism: `Positivists (e.g. Hart) argue procedural reasonableness does not guarantee morally just substantive rules.`
+      },
+      {
+        id: `rawls`,
+        name: `Prof. John Rawls`,
+        school: `Natural Law`,
+        era: `1921–2002`,
+        view: `Justice requires equal basic liberties plus arranging inequalities for maximum benefit to all.`,
+        work: `Two Principles of Justice`,
+        details: `Revived value-oriented justice theory in the 20th century by prioritizing basic liberties, opportunities, power, minimum subsistence, and community welfare.`,
+        criticism: `Idealized distributive framework faces implementation hurdles across unequal global and pluralistic societies.`
+      },
+      {
+        id: `savigny`,
+        name: `Frederick Karl Von Savigny`,
+        school: `Historical`,
+        era: `1779–1861`,
+        view: `Law is found, not made — an unconscious organic growth of the people's common consciousness (Volksgeist).`,
+        work: `History of Roman Law · System of Modern Roman Law`,
+        details: `Law develops like language; custom precedes and excels legislation; jurists are the mouthpiece of popular spirit. Opposed German codification.`,
+        criticism: `Blocked conscious legislative reform and modern codification; bred narrow nationalism; India adopted codification despite valuing custom.`
+      },
+      {
+        id: `maine`,
+        name: `Sir Henry Sumner Maine`,
+        school: `Historical`,
+        era: `1822–1888`,
+        view: `Progressive societies evolve beyond custom via Fiction, Equity, and Legislation — moving "from status to contract."`,
+        work: `Ancient Law · Social Darwinist`,
+        details: `Distinguished Static vs. Progressive societies through comparative research; traced dissolution of family dependency into individual contractual obligation.`,
+        criticism: `Dr. Friedmann noted trends are not uniform; modern labour/welfare statutes re-imposed "status fetters" on free contract.`
+      },
+      {
+        id: `ehrlich`,
+        name: `Eugen Ehrlich`,
+        school: `Sociological`,
+        era: `1862–1922`,
+        view: `Real law is "Living Law" found in social facts regulating community life, only partly in statutes.`,
+        work: `Propounder of Sociological School`,
+        details: `Shifted focus from Savigny's distant past to existing social relations; formal law lags behind the living norms practiced by society.`,
+        criticism: `Blurs the boundary between binding legal rules and non-legal social customs or etiquette.`
+      },
+      {
+        id: `ihering`,
+        name: `Rudolf von Ihering`,
+        school: `Sociological`,
+        era: `1818–1892`,
+        view: `Guarantee of society's conditions of life, assured by State's power of constraint through struggle.`,
+        work: `Spirit of Law`,
+        details: `Law develops through constant struggle (neither peaceful nor spontaneous) to achieve order and serve social rather than purely individual purposes.`,
+        criticism: `Heavy reliance on state constraint links closely with imperative coercion.`
+      },
+      {
+        id: `duguit`,
+        name: `Léon Duguit`,
+        school: `Sociological`,
+        era: `1859–1928`,
+        view: `Law is "essentially and exclusively a social fact" grounded in Social Solidarity.`,
+        work: `Principle of Social Solidarity`,
+        details: `Mutual interdependence and division of labour bind society together; every rule and state act is valid only to the extent it sustains social cohesion.`,
+        criticism: `Overlooks individual rights and struggles when groups disagree on what "solidarity" demands.`
+      },
+      {
+        id: `pound`,
+        name: `Roscoe Pound`,
+        school: `Sociological`,
+        era: `1870–1964`,
+        view: `Law is "Social Engineering" — balancing Private, Public, and Social interests with minimum friction.`,
+        work: `Spirit of Common Law · Law and Morals`,
+        details: `Father of American Sociological Jurisprudence. Classified interests to help courts and legislatures satisfy maximum social claims and expectations.`,
+        criticism: `Underplayed spontaneous legal development in society; interest-balancing struggles in societies with diverse religious minorities.`
+      },
+      {
+        id: `holmes`,
+        name: `Justice O.W. Holmes`,
+        school: `Realist`,
+        era: `1841–1935`,
+        view: `"The prophecies of what the courts will do in fact, and nothing more pretentious, are what I mean by the law."`,
+        work: `The Common Law · Bad Man Theory`,
+        details: `Originator of American Realism; viewed law pragmatically through the eyes of a "bad man" concerned solely with judicial enforcement of public force.`,
+        criticism: `Reduces law to litigation prediction, neglecting law's normative guidance for law-abiding citizens.`
+      },
+      {
+        id: `frank-cardozo`,
+        name: `Jerome Frank, Cardozo & Gray`,
+        school: `Realist`,
+        era: `1889–1957`,
+        view: `"Certainty of law is a legal myth" (Frank); law is what judges declare from dead statutes (Gray) and predictably enforce (Cardozo).`,
+        work: `Law and the Modern Mind · Fact-Skepticism`,
+        details: `Frank traced certainty-craving to a "father-complex" and shifted from rule-skepticism to trial-court fact-skepticism, liberating judges from rigid formalism.`,
+        criticism: `Freudian explanation criticized as unnecessary; overstates judicial uncertainty where statutory text is clear.`
+      },
+      {
+        id: `marx-neomarx`,
+        name: `Marx, Engels, Renner & Baxi`,
+        school: `Economic / Marxist`,
+        era: `19th–20th C.`,
+        view: `Law is an economic superstructure and tool of class domination destined to wither away in communism.`,
+        work: `Das Kapital · 4 Marxist Doctrines`,
+        details: `Marx & Engels inverted Hegel; Pashukanis emphasized class rule; Renner & Gramsci noted active law/hegemony; Poulantzas & Upendra Baxi recognized relative autonomy serving dominated classes too.`,
+        criticism: `Weber, Hartwell, and Horowitz proved law actively shapes economics; critics note law also secures consensus, justice, and restraint of oppression.`
+      }
+    ];
+
+    // 6-School Comparative Matrix Data (All grounded in Units II-VII)
+    const SCHOOLS_DATA = [
+      {
+        id: `natural`,
+        name: `Natural Law School`,
+        exponentsShort: `Aristotle, Aquinas, Grotius, Hobbes, Locke, Rousseau, Kant, Stammler, Kohler, Rawls`,
+        exponents: `Heraclitus, Socrates, Aristotle, Aquinas, Grotius, Hobbes, Locke, Rousseau, Kant, Stammler, Kohler, Rawls, Fuller, Finnis`,
+        matrixView: `Supreme moral/rational order; "is" cannot be divorced from "ought."`,
+        matrixSource: `Reason, God, or conscience; state bound by higher law / contract.`,
+        matrixStrengths: `Moral check on unjust statutes; shaped Rule of Law, Due Process & Human Rights.`,
+        matrixWeaknesses: `Subjective ("not one thing at Athens"); no code/sanction; defended absolutism & slavery.`,
+        view: `Law originates from supreme moral/rational order; "is" and "ought" cannot be divorced. Positive law is valid only when aligned with reason and justice.`,
+        sourceState: `Source: Reason, God, or human conscience. State is bound by higher moral law (Locke's limited state) or created via social contract.`,
+        strengths: `Provides an enduring moral yardstick to critique unjust statutes; inspired Rule of Law, Due Process, Human Rights, and International Law; adapts via Stammler's "variable content."`,
+        weaknesses: `Ambiguous and subjective ("not one thing at Athens"); no written code or external sanction; historically used to defend both absolutism/slavery (Hobbes, Aristotle) and revolution; social contract called a myth.`,
+        scores: { morality: 95, state: 35, history: 30, social: 60, reality: 35 }
+      },
+      {
+        id: `analytical`,
+        name: `Analytical (Positivist) School`,
+        exponentsShort: `Jeremy Bentham, John Austin, T.E. Holland, Hans Kelsen, H.L.A. Hart`,
+        exponents: `Jeremy Bentham, John Austin, T.E. Holland, Hans Kelsen, H.L.A. Hart`,
+        matrixView: `Command of sovereign backed by sanction (Austin) or pure "Ought" norms from Grundnorm (Kelsen).`,
+        matrixSource: `Sovereign legislation / Grundnorm; studies law strictly "as it is."`,
+        matrixStrengths: `Logical rigor, clear taxonomy (rights, duties, primary/secondary rules); Kelsen unifies Int'l Law.`,
+        matrixWeaknesses: `Divorces law from justice; Austin ignores custom & precedent; Grundnorm is vague and isolated.`,
+        view: `Law is the "command of the sovereign" backed by sanction (Austin) or a pure pyramid of "Ought" norms from Grundnorm (Kelsen); studies law "as it is."`,
+        sourceState: `Source: Sovereign legislation / Grundnorm. State is supreme creator and enforcer of law (or synonymous with legal order in Kelsen).`,
+        strengths: `Brings logical rigor, precision, and clear taxonomy (rights, duties, primary/secondary rules); avoids shifting personal morals; Kelsen unifies state, custom, and International Law dynamically.`,
+        weaknesses: `Divorces law from justice and social reality; Austin ignores custom, precedent, conventions, and International Law; Kelsen's Grundnorm is abstract and isolated from sociology/economics.`,
+        scores: { morality: 20, state: 95, history: 20, social: 35, reality: 55 }
+      },
+      {
+        id: `historical`,
+        name: `Historical School`,
+        exponentsShort: `Frederick Karl Von Savigny, Sir Henry Sumner Maine, Vinogradoff, Pollock`,
+        exponents: `Frederick Karl Von Savigny, Sir Henry Sumner Maine, Vinogradoff, Pollock`,
+        matrixView: `Law is found, not made — organic growth of Volksgeist; shifts from status to contract.`,
+        matrixSource: `Immemorial custom & tradition; law precedes the state and legislation.`,
+        matrixStrengths: `Grounds law in cultural continuity; warns against hasty codification; Maine traces legal evolution.`,
+        matrixWeaknesses: `Historical pessimism blocks planned reform; breeds narrow nationalism; status-to-contract oversimplifies.`,
+        view: `Law is found, not made — growing unconsciously and organically like language from popular consciousness (Volksgeist); moves from status to contract.`,
+        sourceState: `Source: Immemorial custom and tradition. Law precedes the state; jurists articulate popular spirit before legislators codify.`,
+        strengths: `Grounds law in cultural continuity and warns against hasty, artificial legislation; Maine's comparative method explains evolution through Fiction, Equity, and Legislation.`,
+        weaknesses: `Over-glorifies the past ("historical pessimism"), obstructing planned social reform and codification; Volksgeist fosters narrow nationalism; "status to contract" oversimplifies modern welfare states.`,
+        scores: { morality: 40, state: 25, history: 95, social: 55, reality: 45 }
+      },
+      {
+        id: `sociological`,
+        name: `Sociological School`,
+        exponentsShort: `Eugen Ehrlich, Rudolf von Ihering, Léon Duguit, Roscoe Pound`,
+        exponents: `Eugen Ehrlich, Rudolf von Ihering, Léon Duguit, Roscoe Pound`,
+        matrixView: `Functional social phenomenon ("Living Law," "Social Solidarity," "Social Engineering").`,
+        matrixSource: `Social facts, interdependence & balanced claims; state acts as social trustee.`,
+        matrixStrengths: `Solves pressing social problems; integrates social sciences; Pound balances Private/Public/Social interests.`,
+        matrixWeaknesses: `No single definition; mechanical "engineering" metaphor; struggles in deep minority pluralism.`,
+        view: `Law is a functional social phenomenon ("Living Law," "Social Solidarity," "Social Engineering") designed to harmonize conflicting interests and serve social welfare.`,
+        sourceState: `Source: Social facts, interdependence, and balanced claims. State is a social trustee using law as a substitute for revolution.`,
+        strengths: `Directly addresses pressing social problems and human welfare; integrates sociology, psychology, and economics; Pound's Private/Public/Social interest taxonomy guides modern courts.`,
+        weaknesses: `Lacks a single unified definition; "social engineering" can treat human values mechanically; Pound's balancing struggles in pluralistic societies with conflicting minority values.`,
+        scores: { morality: 60, state: 55, history: 45, social: 95, reality: 80 }
+      },
+      {
+        id: `realist`,
+        name: `American Modern Realist`,
+        exponentsShort: `Justice O.W. Holmes, Jerome N. Frank, Benjamin Cardozo, J.C. Gray`,
+        exponents: `Justice O.W. Holmes, Jerome N. Frank, Benjamin Cardozo, J.C. Gray`,
+        matrixView: `Prophecies of what courts will do in fact ("Bad Man" view); certainty is a legal myth.`,
+        matrixSource: `Judicial decisions & trial fact-finding ("courts put life in dead statutes").`,
+        matrixStrengths: `Exposes "law in books vs. action"; highlights fact-skepticism & judicial psychology.`,
+        matrixWeaknesses: `Overstates unpredictability; ignores clear statutory rules; Freudian thesis criticized.`,
+        view: `Law is defined by the judicial process — prophecies of what courts will do in fact ("Bad Man" view). Certainty of law is a legal myth.`,
+        sourceState: `Source: Judicial decisions and trial-court fact-finding ("courts put life in dead words of statute"). State acts through judicial force.`,
+        strengths: `Exposes the gap between "law in books" and "law in action"; highlights trial fact-skepticism, judicial psychology, and real-world effects; frees judges from rigid formalism.`,
+        weaknesses: `Overstates unpredictability while neglecting clear statutory rules routinely applied; Frank's Freudian "father-complex" criticized; risks undermining faith in judicial neutrality.`,
+        scores: { morality: 25, state: 60, history: 30, social: 70, reality: 95 }
+      },
+      {
+        id: `economic`,
+        name: `Economic & Marxist Approach`,
+        exponentsShort: `Karl Marx, F. Engels, E. Pashukanis, Karl Renner, A. Gramsci, N. Poulantzas, Upendra Baxi`,
+        exponents: `Karl Marx, F. Engels, E. Pashukanis, Karl Renner, A. Gramsci, N. Poulantzas, Upendra Baxi, J. Bentham (EAL)`,
+        matrixView: `Economic superstructure & tool of class domination destined to wither away (Marx); utility (EAL).`,
+        matrixSource: `Economic mode of production (Base); state & law form class apparatus (with relative autonomy).`,
+        matrixStrengths: `Unmasks class bias & unequal bargaining (labour laws); Neo-Marxists explain relative autonomy.`,
+        matrixWeaknesses: `Determinism underplays legal autonomy (Weber, Horowitz); "withering away" never occurred.`,
+        view: `Law is either a tool of efficiency/utility (EAL) or an economic superstructure and instrument of class domination destined to wither away in communism.`,
+        sourceState: `Source: Mode of economic production (Base). State and law form a coercive and ideological class apparatus (though Baxi/Poulantzas note relative autonomy).`,
+        strengths: `Unmasks hidden class bias, false neutrality, and unequal bargaining power (e.g., labour laws); Neo-Marxists (Gramsci, Renner, Baxi) explain cultural hegemony and protective reform; EAL sharpens cost-benefit analysis.`,
+        weaknesses: `Economic determinism oversimplifies legal autonomy (Weber, Hartwell, Horowitz); ignores law's consensus-building, security, and moral role; "withering away" of law never occurred.`,
+        scores: { morality: 35, state: 75, history: 70, social: 85, reality: 90 }
+      }
+    ];
+
+    // =========================================================================
+    // STATE MANAGEMENT
+    // =========================================================================
+    const state = {
+      activeTab: `unit-1`,
+      activeTopics: {
+        'unit-1': `u1-meaning`,
+        'unit-2': `u2-features`,
+        'unit-3': `u3-overview`,
+        'unit-4': `u4-savigny`,
+        'unit-5': `u5-principles`,
+        'unit-6': `u6-characteristics`,
+        'unit-7': `u7-eal`
+      },
+      juristSearch: ``,
+      juristSchool: `All`,
+      juristPage: 1,
+      juristsPerPage: 5,
+      selectedJuristId: `salmond`,
+      schoolsViewMode: `matrix`,
+      duelSchoolA: `analytical`,
+      duelSchoolB: `historical`,
+      mobilePane: `detail`,
+      mobileJuristPane: `table`
+    };
+
+    // =========================================================================
+    // TAB SWITCHING
+    // =========================================================================
+    function switchTab(tabId) {
+      state.activeTab = tabId;
+      const btns = document.querySelectorAll('.tab-btn');
+      btns.forEach(function (btn) {
+        const isTarget = btn.getAttribute('data-tab') === tabId;
+        btn.classList.toggle('active', isTarget);
+        btn.setAttribute('aria-selected', isTarget ? 'true' : 'false');
+      });
+
+      const panels = document.querySelectorAll('.tab-panel');
+      panels.forEach(function (panel) {
+        const isTarget = panel.id === 'panel-' + tabId;
+        panel.classList.toggle('active', isTarget);
+      });
+
+      if (tabId.startsWith('unit-')) {
+        renderUnit(tabId);
+      } else if (tabId === 'all-jurists') {
+        renderJuristsTable();
+      } else if (tabId === 'schools-compare') {
+        renderSchoolsMatrix();
+        renderSchoolDuel();
+      }
+    }
+
+    // =========================================================================
+    // RENDER UNIT PANELS (Units 1-7)
+    // =========================================================================
+    function selectUnitTopic(unitId, topicId) {
+      state.activeTopics[unitId] = topicId;
+      state.mobilePane = 'detail';
+      renderUnit(unitId);
+    }
+
+    function setMobileUnitPane(unitId, pane) {
+      state.mobilePane = pane;
+      renderUnit(unitId);
+    }
+
+    function renderUnit(unitId) {
+      const container = document.getElementById('panel-' + unitId);
+      const unit = UNITS_DATA[unitId];
+      if (!container || !unit) return;
+
+      const activeTopicId = state.activeTopics[unitId] || unit.topics[0].id;
+      const activeTopic = unit.topics.find(function (t) { return t.id === activeTopicId; }) || unit.topics[0];
+
+      const railClass = state.mobilePane === 'rail' ? 'unit-rail' : 'unit-rail mobile-hidden';
+      const stageClass = state.mobilePane === 'detail' ? 'detail-stage' : 'detail-stage mobile-hidden';
+
+      const tagsHtml = unit.tags.map(function (tag) {
+        return `<span class="stamp-tag">${tag}</span>`;
+      }).join('');
+
+      const topicButtonsHtml = unit.topics.map(function (t, idx) {
+        const num = idx + 1 < 10 ? '0' + (idx + 1) : '' + (idx + 1);
+        const isActive = t.id === activeTopic.id;
+        return `
+          <button type="button" class="topic-btn ${isActive ? 'active' : ''}" onclick="selectUnitTopic('${unitId}', '${t.id}')">
+            <span><span class="topic-idx">${num}</span>${t.name}</span>
+            <span aria-hidden="true">&#8250;</span>
+          </button>
+        `;
+      }).join('');
+
+      const blocksHtml = activeTopic.blocks.map(function (blk) {
+        let blockCls = 'detail-block';
+        if (blk.type === 'positive') blockCls += ' detail-block--positive';
+        if (blk.type === 'critique') blockCls += ' detail-block--critique';
+        const itemsHtml = blk.items.map(function (item) {
+          return `<li>${item}</li>`;
+        }).join('');
+        return `
+          <article class="${blockCls}">
+            <h3>${blk.title}</h3>
+            <ul class="detail-list">${itemsHtml}</ul>
+          </article>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <div class="mobile-pane-toggle">
+          <button type="button" class="filter-btn ${state.mobilePane === 'rail' ? 'active' : ''}" onclick="setMobileUnitPane('${unitId}', 'rail')">Topics (${unit.topics.length})</button>
+          <button type="button" class="filter-btn ${state.mobilePane === 'detail' ? 'active' : ''}" onclick="setMobileUnitPane('${unitId}', 'detail')">Selected Topic</button>
+        </div>
+        <aside class="${railClass}">
+          <div class="figure-card">
+            <span class="kicker">${unit.unitNum}</span>
+            <h2 class="unit-title">${unit.title}</h2>
+            <p class="unit-thesis">${unit.thesis}</p>
+            <div class="unit-meta-row">${tagsHtml}</div>
+          </div>
+          <div class="topic-nav-box">
+            <div class="topic-nav-header">Syllabus Sub-Topics</div>
+            <div class="topic-list">${topicButtonsHtml}</div>
+          </div>
+        </aside>
+        <div class="${stageClass}">
+          <div class="section-head">
+            <div>
+              <span class="kicker">${activeTopic.kicker}</span>
+              <h2>${activeTopic.name}</h2>
+              <p class="section-sub">${activeTopic.subtitle}</p>
+            </div>
+            <span class="stamp-tag stamp-tag--green">${unit.unitNum}</span>
+          </div>
+          <div class="detail-grid">${blocksHtml}</div>
+          <blockquote class="quote-band">${activeTopic.quote}</blockquote>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // TAB 8: ALL JURISTS & COMPARISON TABLE
+    // =========================================================================
+    function getFilteredJurists() {
+      const q = state.juristSearch.trim().toLowerCase();
+      return JURISTS_DATA.filter(function (j) {
+        const matchesSchool = state.juristSchool === 'All' || j.school === state.juristSchool;
+        if (!matchesSchool) return false;
+        if (!q) return true;
+        const haystack = (j.name + ' ' + j.school + ' ' + j.view + ' ' + j.work + ' ' + j.details).toLowerCase();
+        return haystack.indexOf(q) !== -1;
+      });
+    }
+
+    function filterJurists() {
+      const input = document.getElementById('jurist-search');
+      state.juristSearch = input ? input.value : '';
+      state.juristPage = 1;
+      renderJuristsTable();
+    }
+
+    function setJuristSchoolFilter(school) {
+      state.juristSchool = school;
+      state.juristPage = 1;
+      const btns = document.querySelectorAll('#jurist-school-filters .filter-btn');
+      btns.forEach(function (b) {
+        b.classList.toggle('active', b.getAttribute('data-school') === school);
+      });
+      renderJuristsTable();
+    }
+
+    function changeJuristPage(delta) {
+      const filtered = getFilteredJurists();
+      const totalPages = Math.max(1, Math.ceil(filtered.length / state.juristsPerPage));
+      state.juristPage = Math.min(totalPages, Math.max(1, state.juristPage + delta));
+      renderJuristsTable();
+    }
+
+    function selectJurist(juristId) {
+      state.selectedJuristId = juristId;
+      renderJuristsTable();
+      setMobileJuristPane('inspector');
+    }
+
+    function setMobileJuristPane(pane) {
+      state.mobileJuristPane = pane;
+      const tableCard = document.getElementById('jurist-table-card');
+      const inspector = document.getElementById('jurist-inspector');
+      if (tableCard) tableCard.classList.toggle('mobile-hidden', pane !== 'table');
+      if (inspector) inspector.classList.toggle('mobile-hidden', pane !== 'inspector');
+    }
+
+    function renderJuristsTable() {
+      const tbody = document.getElementById('jurists-table-body');
+      const countBadge = document.getElementById('jurist-count-badge');
+      const pagerInfo = document.getElementById('jurist-pager-info');
+      const prevBtn = document.getElementById('jurist-prev-btn');
+      const nextBtn = document.getElementById('jurist-next-btn');
+      const inspector = document.getElementById('jurist-inspector');
+      if (!tbody || !inspector) return;
+
+      const filtered = getFilteredJurists();
+      const total = filtered.length;
+      const totalPages = Math.max(1, Math.ceil(total / state.juristsPerPage));
+      if (state.juristPage > totalPages) state.juristPage = totalPages;
+
+      const startIdx = (state.juristPage - 1) * state.juristsPerPage;
+      const pageItems = filtered.slice(startIdx, startIdx + state.juristsPerPage);
+
+      if (countBadge) countBadge.textContent = total + (total === 1 ? ' Jurist' : ' Jurists');
+
+      if (total === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" style="padding: var(--space-lg); text-align:center; color:var(--on-surface-variant);">No jurists match your filter. Clear the search or choose "All".</td></tr>`;
+        if (pagerInfo) pagerInfo.textContent = `0 results`;
+        if (prevBtn) prevBtn.disabled = true;
+        if (nextBtn) nextBtn.disabled = true;
+        inspector.innerHTML = `<span class="kicker">Inspector</span><h2 class="unit-title">No Match Found</h2><p class="detail-prose">Adjust your search keyword or select another school filter above.</p>`;
+        return;
+      }
+
+      const selectedInFiltered = filtered.find(function (j) { return j.id === state.selectedJuristId; });
+      const activeJurist = selectedInFiltered || pageItems[0];
+      state.selectedJuristId = activeJurist.id;
+
+      tbody.innerHTML = pageItems.map(function (j) {
+        const isSelected = j.id === activeJurist.id;
+        return `
+          <tr class="${isSelected ? 'selected' : ''}" onclick="selectJurist('${j.id}')">
+            <td class="jurist-name-cell">${j.name}<div class="td-num" style="font-family:var(--font-body); font-weight:400; font-size:var(--label-size);">${j.era}</div></td>
+            <td><span class="stamp-tag">${j.school}</span></td>
+            <td>${j.view}</td>
+            <td style="color:var(--on-surface-variant);">${j.work}</td>
+          </tr>
+        `;
+      }).join('');
+
+      const showFrom = startIdx + 1;
+      const showTo = Math.min(total, startIdx + pageItems.length);
+      if (pagerInfo) pagerInfo.textContent = `Showing ${showFrom}–${showTo} of ${total} · Page ${state.juristPage}/${totalPages}`;
+      if (prevBtn) prevBtn.disabled = state.juristPage <= 1;
+      if (nextBtn) nextBtn.disabled = state.juristPage >= totalPages;
+
+      inspector.innerHTML = `
+        <div class="section-head">
+          <div>
+            <span class="kicker">${activeJurist.school} · ${activeJurist.era}</span>
+            <h2>${activeJurist.name}</h2>
+          </div>
+          <div style="display:flex; align-items:center; gap:var(--space-xs);">
+            <button type="button" class="filter-btn mobile-pane-toggle" onclick="setMobileJuristPane('table')">Back to List</button>
+            <span class="stamp-tag stamp-tag--green">Profile</span>
+          </div>
+        </div>
+        <div class="detail-block">
+          <h3>View of Jurisprudence &amp; Law</h3>
+          <p class="detail-prose">${activeJurist.view}</p>
+        </div>
+        <div class="detail-block">
+          <h3>Key Doctrine &amp; Classification</h3>
+          <p class="detail-prose"><strong>Focus:</strong> ${activeJurist.work}</p>
+          <p class="detail-prose">${activeJurist.details}</p>
+        </div>
+        <div class="detail-block detail-block--critique">
+          <h3>Primary Criticism / Limitation</h3>
+          <p class="detail-prose">${activeJurist.criticism}</p>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // TAB 9: SCHOOLS COMPARISON MATRIX & DUEL
+    // =========================================================================
+    function setSchoolsViewMode(mode) {
+      state.schoolsViewMode = mode;
+      const matrixView = document.getElementById('schools-matrix-view');
+      const duelView = document.getElementById('schools-duel-view');
+      const btnMatrix = document.getElementById('mode-matrix-btn');
+      const btnDuel = document.getElementById('mode-duel-btn');
+      if (!matrixView || !duelView) return;
+
+      const isMatrix = mode === 'matrix';
+      matrixView.style.display = isMatrix ? 'flex' : 'none';
+      duelView.style.display = isMatrix ? 'none' : 'grid';
+      if (btnMatrix) btnMatrix.classList.toggle('active', isMatrix);
+      if (btnDuel) btnDuel.classList.toggle('active', !isMatrix);
+
+      if (!isMatrix) renderSchoolDuel();
+    }
+
+    function openSchoolInDuel(schoolId) {
+      state.duelSchoolA = schoolId;
+      if (state.duelSchoolB === schoolId) {
+        state.duelSchoolB = schoolId === 'analytical' ? 'historical' : 'analytical';
+      }
+      const selA = document.getElementById('school-select-a');
+      const selB = document.getElementById('school-select-b');
+      if (selA) selA.value = state.duelSchoolA;
+      if (selB) selB.value = state.duelSchoolB;
+      setSchoolsViewMode('duel');
+    }
+
+    function renderSchoolsMatrix() {
+      const tbody = document.getElementById('schools-matrix-body');
+      if (!tbody) return;
+
+      tbody.innerHTML = SCHOOLS_DATA.map(function (s) {
+        return `
+          <tr onclick="openSchoolInDuel('${s.id}')">
+            <td>
+              <div class="jurist-name-cell">${s.name}</div>
+              <div style="font-size:var(--label-size); color:var(--on-surface-variant); margin-top:0.15rem;">${s.exponentsShort}</div>
+            </td>
+            <td>${s.matrixView}</td>
+            <td>${s.matrixSource}</td>
+            <td style="color:var(--secondary);">${s.matrixStrengths}</td>
+            <td style="color:var(--error);">${s.matrixWeaknesses}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function initSchoolSelects() {
+      const selA = document.getElementById('school-select-a');
+      const selB = document.getElementById('school-select-b');
+      if (!selA || !selB) return;
+      const optionsHtml = SCHOOLS_DATA.map(function (s) {
+        return `<option value="${s.id}">${s.name}</option>`;
+      }).join('');
+      selA.innerHTML = optionsHtml;
+      selB.innerHTML = optionsHtml;
+      selA.value = state.duelSchoolA;
+      selB.value = state.duelSchoolB;
+    }
+
+    function renderSchoolDuel() {
+      const selA = document.getElementById('school-select-a');
+      const selB = document.getElementById('school-select-b');
+      const panelA = document.getElementById('duel-panel-a');
+      const panelB = document.getElementById('duel-panel-b');
+      const chartBox = document.getElementById('duel-svg-chart');
+      const legendBox = document.getElementById('duel-legend');
+      if (!selA || !selB || !panelA || !panelB || !chartBox) return;
+
+      state.duelSchoolA = selA.value;
+      state.duelSchoolB = selB.value;
+
+      const schoolA = SCHOOLS_DATA.find(function (s) { return s.id === state.duelSchoolA; }) || SCHOOLS_DATA[1];
+      const schoolB = SCHOOLS_DATA.find(function (s) { return s.id === state.duelSchoolB; }) || SCHOOLS_DATA[2];
+
+      function buildDuelHtml(s) {
+        return `
+          <div class="duel-row"><h4>Key Exponents</h4><p>${s.exponents}</p></div>
+          <div class="duel-row"><h4>Core View of Law</h4><p>${s.view}</p></div>
+          <div class="duel-row"><h4>Primary Source &amp; State</h4><p>${s.sourceState}</p></div>
+          <div class="duel-row"><h4>Strengths</h4><p style="color:var(--secondary);">${s.strengths}</p></div>
+          <div class="duel-row"><h4>Weaknesses</h4><p style="color:var(--error);">${s.weaknesses}</p></div>
+        `;
+      }
+
+      panelA.innerHTML = buildDuelHtml(schoolA);
+      panelB.innerHTML = buildDuelHtml(schoolB);
+
+      // Clean Horizontal Grouped Bar SVG Chart (Zero external charting overhead, Charter styled)
+      const dims = [
+        { key: 'morality', label: 'Morality & Reason' },
+        { key: 'state', label: 'State Command' },
+        { key: 'history', label: 'Custom & History' },
+        { key: 'social', label: 'Social Welfare' },
+        { key: 'reality', label: 'Judicial / Econ Reality' }
+      ];
+
+      const svgW = 340;
+      const svgH = 230;
+      const leftPad = 128;
+      const rightPad = 24;
+      const barAreaW = svgW - leftPad - rightPad;
+
+      let rowsSvg = '';
+      dims.forEach(function (d, i) {
+        const yBase = 16 + i * 42;
+        const valA = schoolA.scores[d.key];
+        const valB = schoolB.scores[d.key];
+        const wA = Math.round((valA / 100) * barAreaW);
+        const wB = Math.round((valB / 100) * barAreaW);
+        rowsSvg += `
+          <text x="${leftPad - 8}" y="${yBase + 15}" text-anchor="end" fill="var(--on-surface)" font-family="Inter, sans-serif" font-size="11" font-weight="500">${d.label}</text>
+          <line x1="${leftPad}" y1="${yBase - 2}" x2="${leftPad}" y2="${yBase + 26}" stroke="var(--outline)" stroke-width="1"/>
+          <rect x="${leftPad}" y="${yBase}" width="${wA}" height="10" fill="var(--data-1)" rx="1"/>
+          <rect x="${leftPad}" y="${yBase + 13}" width="${wB}" height="10" fill="var(--data-2)" rx="1"/>
+          <text x="${leftPad + wA + 4}" y="${yBase + 9}" fill="var(--on-surface-variant)" font-family="Inter, sans-serif" font-size="10">${valA}</text>
+          <text x="${leftPad + wB + 4}" y="${yBase + 22}" fill="var(--tertiary)" font-family="Inter, sans-serif" font-size="10">${valB}</text>
+        `;
+      });
+
+      chartBox.innerHTML = `
+        <svg viewBox="0 0 ${svgW} ${svgH}" width="100%" height="100%" style="max-height:240px;" role="img" aria-label="Comparison chart of doctrinal emphasis between ${schoolA.name} and ${schoolB.name}">
+          <line x1="${leftPad + barAreaW * 0.5}" y1="10" x2="${leftPad + barAreaW * 0.5}" y2="${svgH - 8}" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="2,2"/>
+          <line x1="${leftPad + barAreaW}" y1="10" x2="${leftPad + barAreaW}" y2="${svgH - 8}" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="2,2"/>
+          ${rowsSvg}
+        </svg>
+      `;
+
+      if (legendBox) {
+        legendBox.innerHTML = `
+          <div class="legend-item"><span><span class="legend-swatch swatch-a"></span>${schoolA.name}</span><span>Primary</span></div>
+          <div class="legend-item"><span><span class="legend-swatch swatch-b"></span>${schoolB.name}</span><span>Counterpoint</span></div>
+          <div class="legend-item" style="font-style:italic; color:var(--on-surface-variant);"><span>Indicative doctrinal weights synthesized from source units.</span></div>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+    (function init() {
+      initSchoolSelects();
+      renderUnit('unit-1');
+      renderJuristsTable();
+      setMobileJuristPane('table');
+      renderSchoolsMatrix();
+      renderSchoolDuel();
+    })();
+  </script>
+</body>
+</html>
